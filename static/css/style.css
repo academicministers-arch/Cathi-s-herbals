@@ -1,4 +1,4 @@
-/* ===== GlowPure Skincare — design tokens ===== */
+/* ===== Cathi's Herbals — design tokens ===== */
 :root{--forest:#1a4a1c;--forest2:#256b2b;--leaf:#2e8b3a;--gold:#c9973a;--gold2:#e3bd6a;--cream:#fdf7e9;--ivory:#fffdf7;--sage:#e9f2d6;--line:#eadfc2;--ink:#1f2a1c;--muted:#5d6b57;--wa:#25d366;--r:18px;--sh:0 6px 22px #1a4a1c1a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Poppins',sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
 h1,h2,h3,h4,.brand strong{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.18;margin:0 0 .5em}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}.wrap{max-width:1200px;margin:auto;padding:0 20px}.ic{flex:none}
@@ -68,14 +68,132 @@ footer .social a{background:#ffffff14;border-color:#ffffff30;padding:10px}footer
 .typing{display:flex;gap:4px}.typing span{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:b 1s infinite}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}@keyframes b{50%{opacity:.25;transform:translateY(-3px)}}
 .cchips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0;background:var(--ivory)}.cchips button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 13px;font:inherit;font-size:.72rem;cursor:pointer;transition:.2s}.cchips button:hover{border-color:var(--forest2);color:var(--forest2)}
 #chat form{display:flex;gap:8px;padding:10px 14px 6px;background:var(--ivory)}#chat form input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:30px;padding:10px 16px;font:inherit;font-size:.85rem;background:#fff}#chat form input:focus{outline:0;border-color:var(--forest2)}.send{width:44px;height:44px;border-radius:50%;border:0;background:var(--forest2);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;transition:.2s}.send:hover{background:var(--forest)}.disc{padding:0 16px 10px;margin:0;background:var(--ivory);text-align:center}
-/* responsive */
-@media(max-width:1000px){.abgrid{grid-template-columns:200px 1fr}.icols{grid-column:1/-1}.grid.f3{grid-template-columns:repeat(2,1fr)}.dbox{grid-template-columns:1fr}.pcard{left:auto;right:22px;bottom:90px}footer .cols{grid-template-columns:1fr 1fr}.nav ul a{padding:9px 12px}}
-@media(max-width:860px){.navcta{display:none}#burger{display:block}.nav{height:72px}.nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ivory);flex-direction:column;padding:16px 20px;gap:4px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px #0002}.nav ul.open{display:flex}
-.hero .wrap{flex-direction:column;align-items:stretch;min-height:0;padding-bottom:0}.hero .photo{position:relative;order:2;width:100%;height:430px}.hero .photo img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%);object-position:80% 25%}.hero .txt{padding:34px 0 10px;max-width:none}.hero{display:flex;flex-direction:column}.hero .wrap{order:1}
-.pcard{position:absolute;left:14px;right:auto;bottom:16px;padding:8px 14px 8px 8px}.pcard img{width:62px;height:78px}.pcard b{font-size:.92rem;max-width:130px}.slogan{font-size:1.15rem;right:16px;bottom:auto;top:calc(100% - 100px)}
-.detail,.two,.abgrid{grid-template-columns:1fr}.abimg{height:220px}section{padding:50px 0}.stitle h2{font-size:1.8rem}.page-head h1{font-size:2.2rem}#map{height:380px}.dbox{padding:20px}}
-@media(max-width:560px){.grid,.grid.f3{grid-template-columns:repeat(2,1fr);gap:12px}.card .bd{padding:11px}.card h3{font-size:.95rem}.card .row{flex-direction:column}.price{font-size:.95rem}.icols{grid-template-columns:repeat(2,1fr);gap:12px}.icols div:nth-child(odd){border-left:0}footer .cols{grid-template-columns:1fr}.tl span:first-child{display:none}.hero .photo{height:380px}.trust{gap:16px}.bt strong{font-size:1.5rem}#chat{right:8px;left:8px;width:auto;bottom:86px;max-width:none}.btns .btn{flex:1}}
-.btn{white-space:nowrap}.hero .slogan{color:#fff}.hero h1{font-size:clamp(2.3rem,4.2vw,3.6rem)}.hero .txt{max-width:600px}
-@media(max-width:860px){.hero .slogan{top:auto;bottom:16px;right:16px}.pcard{bottom:auto;top:16px}}
-@media(max-width:860px){.hero .wrap{position:static}.pcard{top:auto;bottom:18px;left:14px}.slogan{top:auto;bottom:22px;right:16px}}
-@media(max-width:560px){.slogan{display:none}.pcard{bottom:14px}}
+/* =====================================================================
+   RESPONSIVE — phones, tablets, laptops, large desktops
+   Breakpoints: 1440+ | 1180 | 1000 | 980 (burger) | 860 | 600 | 380 | landscape-phone
+   ===================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+button,.btn,.chip,select,input,summary{touch-action:manipulation}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.btn{white-space:nowrap}
+.hero .slogan{color:#fff}.hero h1{font-size:clamp(2.1rem,4.2vw,3.6rem)}.hero .txt{max-width:600px}
+.stitle h2,.title h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
+.page-head h1{font-size:clamp(2rem,5vw,3rem)}
+.detail h1{font-size:clamp(1.8rem,4vw,2.8rem)}
+.maptools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.maptools input{flex:1 1 200px;min-width:0}.maptools input,.tools input[type=search]{padding:12px 18px;border:1.5px solid var(--line);border-radius:30px;background:#fff;color:var(--ink);font:inherit;-webkit-appearance:none;appearance:none}.maptools .btn{padding:10px 16px}
+.card h3,.detail h1,.desc{overflow-wrap:anywhere}
+.leaflet-container{touch-action:pan-x pan-y}
+
+/* ---- Large desktops / big monitors ---- */
+@media(min-width:1440px){.wrap{max-width:1320px}.hero .wrap{min-height:640px}.hero .txt{max-width:640px}}
+@media(min-width:1920px){html{font-size:112.5%}.wrap{max-width:1560px}.hero .wrap{min-height:720px}}
+
+/* ---- Small laptops / large tablets (landscape) ---- */
+@media(max-width:1180px){.navcta{display:none}.nav ul a{padding:9px 14px}}
+@media(max-width:1000px){
+  .abgrid{grid-template-columns:200px 1fr}.icols{grid-column:1/-1}
+  .grid.f3{grid-template-columns:repeat(2,1fr)}
+  .dbox{grid-template-columns:1fr}
+  .pcard{left:auto;right:22px;bottom:90px}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .detail{gap:32px}.two{gap:28px}
+}
+
+/* ---- Tablets: collapse menu into burger ---- */
+@media(max-width:980px){
+  #burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px}
+  .nav{height:72px;position:relative}
+  .nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ivory);flex-direction:column;padding:12px max(20px,env(safe-area-inset-left)) 16px;gap:2px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px #0002;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);overflow-y:auto}
+  .nav ul.open{display:flex}
+  .nav ul a{padding:13px 18px;font-size:1rem}
+}
+
+/* ---- Tablet portrait / large phones ---- */
+@media(max-width:860px){
+  .hero{display:flex;flex-direction:column}
+  .hero .wrap{position:static;order:1;flex-direction:column;align-items:stretch;min-height:0;padding-bottom:0;width:100%}
+  .hero .txt{padding:34px 0 10px;max-width:none}
+  .hero .photo{position:relative;order:2;width:100%;height:clamp(340px,60vw,480px)}
+  .hero .photo img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%);object-position:80% 25%}
+  .pcard{top:auto;left:14px;right:auto;bottom:18px;padding:8px 14px 8px 8px}.pcard img{width:62px;height:78px}.pcard b{font-size:.92rem;max-width:150px}
+  .slogan{top:auto;bottom:22px;right:16px;font-size:1.2rem}
+  .detail,.two,.abgrid{grid-template-columns:1fr}
+  .abimg{height:220px}
+  section{padding:50px 0}
+  #map,.deliv #map{height:380px}.dbox{padding:22px}
+  .tools{gap:10px}.tools input,.tools select{flex:1 1 220px}
+  .detail .big img{aspect-ratio:1/1;max-height:70vh}
+}
+
+/* ---- Phones ---- */
+@media(max-width:600px){
+  .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .tl span:first-child{display:none}.topbar .wrap{justify-content:center}.tl{justify-content:center}.ts{display:none}
+  .nav{height:66px}.bt strong{font-size:1.4rem}.bt em{font-size:1rem}.brand svg{width:38px;height:42px}
+  .grid,.grid.f3{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card .bd{padding:11px}.card h3{font-size:.95rem}.card .row{flex-direction:column}.card .btn{padding:10px 8px;font-size:.7rem;white-space:normal;text-align:center;line-height:1.25}.price{font-size:.95rem}
+  .avail.sm{display:block;margin:4px auto 0;width:max-content}
+  .icols{grid-template-columns:repeat(2,1fr);gap:12px}.icols div:nth-child(odd){border-left:0}
+  .catgrid{grid-template-columns:repeat(2,1fr);gap:12px}.catgrid a{padding:8px}.catgrid b{font-size:.92rem}
+  .feat{grid-template-columns:1fr}.feat div{padding:22px 18px}
+  .tgrid{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr;gap:24px}
+  .hero .photo{height:360px}
+  .trust{gap:14px}.btns{margin:20px 0}.btns .btn{flex:1 1 100%}
+  .slogan{display:none}.pcard{bottom:14px}
+  .page-head{padding:40px 0}
+  .box{padding:20px}.dbox{padding:18px;border-radius:20px}.dh h2{font-size:1.4rem}.dh .ic{width:40px;height:40px}
+  #map,.deliv #map{height:320px}
+  .tools{flex-direction:column}.tools input,.tools select{width:100%;min-width:0}
+  .dbtns .btn{flex:1 1 100%}.detail .p{font-size:1.6rem}
+  .cats{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;margin:0 -16px;padding-left:16px;padding-right:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}.cats .chip{flex:none}
+  .f input,.f textarea,.tools input,.tools select,.maptools input,#chat form input{font-size:16px}
+  details{padding:14px 16px}
+  /* cart: full width sheet */
+  #cart{width:100%;border-left:0}#cart header{padding-top:max(16px,env(safe-area-inset-top))}.cfoot{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+  .ci img{width:56px;height:68px}
+  /* chat: full screen on phones */
+  #chat{inset:0;right:0;left:0;bottom:0;top:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0;border:0}
+  #chat .chead{padding-top:max(13px,env(safe-area-inset-top))}
+  #chat .disc{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .m{max-width:90%}
+  body.chatopen .wafab,body.chatopen #chatfab,body.chatopen #totop{display:none}
+  .wafab{left:14px;bottom:max(14px,env(safe-area-inset-bottom));width:54px;height:54px}.wafab img{width:30px}
+  #chatfab{right:14px;bottom:max(14px,env(safe-area-inset-bottom));width:54px;height:54px}
+  #totop{right:14px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 66px)}
+}
+
+/* ---- Small phones (iPhone SE, 320-380px) ---- */
+@media(max-width:380px){
+  .bt small{display:none}.bt strong{font-size:1.25rem}
+  .hero h1{font-size:2rem}
+  .grid,.grid.f3{gap:10px}.card h3{font-size:.88rem}.desc{font-size:.74rem}
+  .pcard{display:none}
+  .btn.big{padding:12px 20px}
+  .stitle h2{font-size:1.5rem}
+}
+@media(max-width:330px){.grid,.grid.f3,.catgrid{grid-template-columns:1fr}}
+
+/* ---- Landscape phones / very short screens ---- */
+@media(max-height:500px) and (orientation:landscape){
+  .topbar{display:none}header{position:static}
+  .hero .photo{height:300px}.hero .txt{padding:22px 0 6px}
+  #chat{height:100vh;height:100dvh;border-radius:0;inset:0;width:100%;max-width:none;max-height:none}
+  .nav ul{max-height:calc(100vh - 80px)}
+}
+
+/* ---- Touch devices: bigger tap targets, no sticky hover lift ---- */
+@media(pointer:coarse){
+  .btn{min-height:44px}.chip,.cchips button{min-height:40px;display:inline-flex;align-items:center}
+  .qb button{width:38px;height:38px}.qb .rm{width:auto;padding:0 12px}
+  #cart header button,#cclose,#cclear{min-width:44px;min-height:44px}
+  .social a{min-height:44px}.cols a,.fl{min-height:36px}
+  summary{padding:6px 0}
+  input,select,textarea{font-size:16px}
+}
+@media(hover:none){.card:hover,.catgrid a:hover,.feat div:hover,.pcard:hover,.btn:hover{transform:none}.card:hover .im img{transform:none}}
+
+/* ---- Accessibility: respect reduced motion ---- */
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

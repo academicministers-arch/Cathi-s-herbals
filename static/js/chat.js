@@ -7,7 +7,9 @@ function add(role,t){const d=document.createElement('div');d.className='m '+(rol
 const save=()=>{try{sessionStorage.setItem('chat',JSON.stringify(hist.slice(-20)))}catch(e){}};
 const greet=()=>add('assistant',"Hello! 👋 Welcome to "+(window.BRAND||'Cathi\'s Herbals')+". How can I help you today?");
 hist.length?hist.forEach(m=>add(m.role,m.content)):greet();
-const open=o=>{w.classList.toggle('open',o);if(o)setTimeout(()=>inp.focus(),100)};
+const open=o=>{w.classList.toggle('open',o);document.body.classList.toggle('chatopen',o);
+  document.body.classList.toggle('lock',o&&matchMedia('(max-width:600px),(max-height:500px) and (orientation:landscape)').matches);if(o)setTimeout(()=>inp.focus({preventScroll:true}),100)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open'))open(false)});
 fab.onclick=()=>open(!w.classList.contains('open'));document.getElementById('cclose').onclick=()=>open(false);
 document.getElementById('cclear').onclick=()=>{hist=[];save();log.innerHTML='';greet()};
 async function send(t){add('user',t);hist.push({role:'user',content:t});save();inp.disabled=true;

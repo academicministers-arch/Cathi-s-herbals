@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% block title %}Delivery | {{ C.brand }}{% endblock %}
 {% block head %}<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>{% endblock %}
 {% block body %}<div class="page-head"><h1>Delivery</h1><p>Find your town and confirm delivery with us</p></div>
-<section><div class="wrap two"><div><div class="tools" style="justify-content:flex-start;margin:0 0 14px;flex-wrap:nowrap"><input id="ls" style="min-width:0;flex:1" placeholder="Search a location..."><button id="reset" class="btn alt" style="padding:10px 16px" type="button">Reset map</button><button id="full" class="btn alt" style="padding:10px 16px" type="button">Fullscreen</button></div>
+<section><div class="wrap two"><div><div class="maptools"><input id="ls" type="search" placeholder="Search a location..."><button id="reset" class="btn alt" type="button">Reset map</button><button id="full" class="btn alt" type="button">Fullscreen</button></div>
 <div class="loc">{% for n,a,b in locations %}<button class="chip" data-n="{{ n }}">{{ n }}</button>{% endfor %}</div>
 <div id="map" data-key="{{ key }}" data-locs='{{ locations|tojson }}'></div></div>
 <div class="box" id="info" data-num="{{ C.wa_number }}"><h3>Delivery information</h3><p>Pick a town on the map or from the list to see delivery details and ask about delivery on WhatsApp.</p><p class="note">Selecting a location does not guarantee delivery. Please confirm availability, delivery fees and estimated delivery times with us.</p></div></div></section>

@@ -1,4 +1,11 @@
-document.getElementById('burger')?.addEventListener('click',()=>document.getElementById('menu').classList.toggle('open'));
+// Mobile menu (toggle, close on outside tap / Escape / when resized to desktop)
+(()=>{const b=document.getElementById('burger'),m=document.getElementById('menu');if(!b||!m)return;
+  const set=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.innerHTML=o?'&times;':'&#9776;'};
+  b.addEventListener('click',e=>{e.stopPropagation();set(!m.classList.contains('open'))});
+  document.addEventListener('click',e=>{if(!m.contains(e.target)&&!b.contains(e.target))set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+  matchMedia('(min-width:981px)').addEventListener('change',e=>{if(e.matches)set(false)});
+})();
 // Product filter / search / sort
 const grid=document.getElementById('pgrid');
 if(grid){
@@ -44,7 +51,8 @@ if(mapEl){
 // ---- Shopping cart (saved in the browser) ----
 const CK='cathis_cart';let cart=[];try{cart=JSON.parse(localStorage.getItem(CK))||[]}catch(e){}
 const $=s=>document.querySelector(s),fmt=n=>'UGX '+n.toLocaleString('en-US'),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function drawer(o){$('#cart').classList.toggle('open',o);$('#ov').classList.toggle('open',o)}
+function drawer(o){$('#cart').classList.toggle('open',o);$('#ov').classList.toggle('open',o);document.body.classList.toggle('lock',o)}
+addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
 function render(){const box=$('#cartitems');if(!box)return;
   $('#cartcount').textContent=cart.reduce((a,i)=>a+i.qty,0);
   box.innerHTML=cart.length?cart.map((i,k)=>`<div class="ci"><img src="${esc(i.img)}" alt=""><div><b>${esc(i.name)}</b><div class="note">${i.price?fmt(i.price):'Price on request'}</div><div class="qb"><button data-k="${k}" data-d="-1">&minus;</button><span>${i.qty}</span><button data-k="${k}" data-d="1">+</button><button class="rm" data-k="${k}" data-d="x">Remove</button></div></div></div>`).join(''):'<p class="note" style="padding:20px 0">Your cart is empty.</p>';
