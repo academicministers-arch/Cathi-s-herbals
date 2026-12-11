@@ -178,5 +178,22 @@ def favicon():
     return send_from_directory(os.path.join(BASE, "static", "favicon"), "favicon.ico",
                                mimetype="image/vnd.microsoft.icon", max_age=60 * 60 * 24 * 7)
 
+# ---------------- Search engines (sitemap and robots) ----------------
+SITE_URL = "https://cathi-s-herbals.onrender.com"
+
+@app.route("/sitemap.xml")
+def sitemap():
+    paths = ["/", "/products", "/about", "/delivery", "/faq", "/contact"]
+    paths += ["/product/" + quote(p["slug"]) for p in PRODUCTS]
+    urls = "".join(f"<url><loc>{SITE_URL}{x}</loc></url>" for x in paths)
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>")
+    return app.response_class(xml, mimetype="application/xml")
+
+@app.route("/robots.txt")
+def robots():
+    return app.response_class(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n",
+                              mimetype="text/plain")
+
 if __name__ == "__main__":
     app.run(debug=True)
