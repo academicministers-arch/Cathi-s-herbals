@@ -195,5 +195,9 @@ def robots():
     return app.response_class(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n",
                               mimetype="text/plain")
 
+@app.route("/google56d6260d12f2903f.html")
+def google_verify():   # Google Search Console ownership check; keep this
+    return "google-site-verification: google56d6260d12f2903f.html"
+
 if __name__ == "__main__":
     app.run(debug=True)
