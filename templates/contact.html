@@ -2,8 +2,8 @@
 <div class="page-head"><h1>Contact Us</h1><p>We'd love to hear from you</p></div>
 <section><div class="wrap two"><div class="box"><h3>Get in touch</h3><p><b>WhatsApp &amp; phone:</b> <a href="tel:+256751657887">{{ C.phone }}</a></p><p><b>Location:</b> Uganda</p>
 <div class="social"><a href="{{ wa('Hello ' ~ C.brand) }}" target="_blank" rel="noopener"><img src="{{ url_for('static',filename='icons/whatsapp.svg') }}" alt="">WhatsApp</a>
-<a href="{{ C.instagram }}" target="_blank" rel="noopener"><img src="{{ url_for('static',filename='icons/instagram.svg') }}" alt="">{{ C.handle }}</a>
-<a href="{{ C.facebook }}" target="_blank" rel="noopener"><img src="{{ url_for('static',filename='icons/facebook.svg') }}" alt="">{{ C.handle }}</a></div>
+<a href="{{ C.instagram }}" target="_blank" rel="noopener noreferrer"><img src="{{ url_for('static',filename='icons/instagram.svg') }}" alt="">{{ C.handle }}</a>
+<a href="{{ C.facebook }}" target="_blank" rel="noopener noreferrer"><img src="{{ url_for('static',filename='icons/facebook.svg') }}" alt="">{{ C.handle }}</a></div>
 <p style="margin-top:20px"><a class="btn alt" target="_blank" href="{{ C.catalogue }}">View WhatsApp Catalogue</a></p></div>
 <div class="box"><h3>Send us a message</h3><p class="note">Your message opens in WhatsApp so we can reply quickly.</p><form class="f" id="cform" data-num="{{ C.wa_number }}"><input name="name" placeholder="Your name" required><input name="phone" placeholder="Your phone number"><textarea name="msg" rows="5" placeholder="How can we help?" required></textarea><button class="btn wa" type="submit">Send via WhatsApp</button></form></div></div></section>
 {% endblock %}

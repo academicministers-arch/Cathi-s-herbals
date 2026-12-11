@@ -17,9 +17,8 @@ CONFIG = dict(
     wa_number="256751657887",
     phone="+256 751 657887",
     catalogue="https://wa.me/c/256751657887",
-    # Replace with the exact profile links when you have them
-    instagram="https://www.instagram.com/",
-    facebook="https://www.facebook.com/search/top?q=" + quote("Cathi's Herbals"),
+    instagram="https://www.instagram.com/cathis.herbals/",
+    facebook="https://www.facebook.com/catherine.imekedet.5/",
     handle="Cathi's Herbals",  # Instagram / Facebook name
 )
 LOCATIONS = [
