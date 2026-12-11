@@ -1,7 +1,7 @@
 import json, os, re, time
 from urllib.parse import quote
 from markupsafe import Markup
-from flask import Flask, render_template, abort, request, jsonify
+from flask import Flask, render_template, abort, request, jsonify, send_from_directory
 
 app = Flask(__name__)
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -169,6 +169,12 @@ def chat():
         except Exception as e:
             app.logger.warning("Groq error: %s", e)
     return jsonify(reply=fallback(msgs[-1]["content"]))
+
+# Favicon at the site root (Google and browsers look for /favicon.ico)
+@app.route("/favicon.ico")
+def favicon():
+    return send_from_directory(os.path.join(BASE, "static", "favicon"), "favicon.ico",
+                               mimetype="image/vnd.microsoft.icon", max_age=60 * 60 * 24 * 7)
 
 if __name__ == "__main__":
     app.run(debug=True)
