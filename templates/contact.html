@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% block title %}Contact | {{ C.brand }}{% endblock %}{% block body %}
 <div class="page-head"><h1>Contact Us</h1><p>We'd love to hear from you</p></div>
 <section><div class="wrap two"><div class="box"><h3>Get in touch</h3><p><b>WhatsApp &amp; phone:</b> <a href="tel:+256751657887">{{ C.phone }}</a></p><p><b>Location:</b> Uganda</p>
-<div class="social"><a href="{{ wa('Hello Cathi\'s Herbals') }}" target="_blank" rel="noopener"><img src="{{ url_for('static',filename='icons/whatsapp.svg') }}" alt="">WhatsApp</a>
+<div class="social"><a href="{{ wa('Hello ' ~ C.brand) }}" target="_blank" rel="noopener"><img src="{{ url_for('static',filename='icons/whatsapp.svg') }}" alt="">WhatsApp</a>
 <a href="{{ C.instagram }}" target="_blank" rel="noopener"><img src="{{ url_for('static',filename='icons/instagram.svg') }}" alt="">{{ C.handle }}</a>
 <a href="{{ C.facebook }}" target="_blank" rel="noopener"><img src="{{ url_for('static',filename='icons/facebook.svg') }}" alt="">{{ C.handle }}</a></div>
 <p style="margin-top:20px"><a class="btn alt" target="_blank" href="{{ C.catalogue }}">View WhatsApp Catalogue</a></p></div>

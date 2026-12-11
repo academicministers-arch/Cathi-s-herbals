@@ -18,14 +18,14 @@ if(grid){
 }
 // Contact form -> WhatsApp
 document.getElementById('cform')?.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
-  const m=`Hello Cathi's Herbals,\n\nName: ${f.name.value}\nPhone: ${f.phone.value}\n\n${f.msg.value}`;
+  const m=`Hello ${window.BRAND},\n\nName: ${f.name.value}\nPhone: ${f.phone.value}\n\n${f.msg.value}`;
   window.open('https://wa.me/'+f.dataset.num+'?text='+encodeURIComponent(m),'_blank')});
 // Delivery map (MapTiler if a key is set, otherwise OpenStreetMap)
 const mapEl=document.getElementById('map');
 if(mapEl){
   const key=mapEl.dataset.key,locs=JSON.parse(mapEl.dataset.locs),info=document.getElementById('info');let map,mk={};
   window.pick=n=>{document.querySelectorAll('.loc .chip').forEach(c=>c.classList.toggle('on',c.dataset.n===n));
-    const t=encodeURIComponent(`Hello Cathi's Herbals, I would like to enquire about delivery to ${n}. Please confirm availability, delivery fee and estimated delivery time.`);
+    const t=encodeURIComponent(`Hello ${window.BRAND}, I would like to enquire about delivery to ${n}. Please confirm availability, delivery fee and estimated delivery time.`);
     info.innerHTML=`<h3>${n}</h3><p>Choose your products, then confirm delivery to <b>${n}</b> with us on WhatsApp. Selecting a location does not guarantee delivery &mdash; availability, fees and timing are confirmed per order.</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${info.dataset.num}?text=${t}">Ask about delivery to ${n}</a>`;
     if(map){Object.entries(mk).forEach(([k,m])=>m.getElement()?.firstChild?.classList.toggle('on',k===n));const l=locs.find(x=>x[0]===n);map.flyTo([l[1],l[2]],10);mk[n].openPopup()}};
   if(typeof L==='undefined'){mapEl.innerHTML='<p style="padding:40px;text-align:center">The interactive map could not load. Please choose a town from the list or message us on WhatsApp to confirm delivery.</p>'}
@@ -35,8 +35,8 @@ if(mapEl){
       key?{tileSize:512,zoomOffset:-1,maxZoom:18,attribution:'&copy; MapTiler &copy; OpenStreetMap contributors'}:{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
     const icon=L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[26,26],iconAnchor:[13,13]});
     locs.forEach(l=>{const m=L.marker([l[1],l[2]],{icon,title:l[0]}).addTo(map).bindPopup('<b>'+l[0]+'</b>');m.on('click',()=>pick(l[0]));mk[l[0]]=m});
-    document.getElementById('reset').onclick=()=>{map.setView([0.9,32.2],7);map.closePopup()};
-    document.getElementById('full').onclick=()=>{(mapEl.requestFullscreen?mapEl.requestFullscreen():Promise.resolve()).then(()=>setTimeout(()=>map.invalidateSize(),300))};
+    const R=document.getElementById('reset');if(R)R.onclick=()=>{map.setView([0.9,32.2],7);map.closePopup()};
+    const FS=document.getElementById('full');if(FS)FS.onclick=()=>{(mapEl.requestFullscreen?mapEl.requestFullscreen():Promise.resolve()).then(()=>setTimeout(()=>map.invalidateSize(),300))};
   }
   document.querySelectorAll('.loc .chip').forEach(c=>c.onclick=()=>pick(c.dataset.n));
   document.getElementById('ls')?.addEventListener('input',e=>{const t=e.target.value.toLowerCase();document.querySelectorAll('.loc .chip').forEach(c=>c.style.display=c.dataset.n.toLowerCase().includes(t)?'':'none')});
@@ -60,6 +60,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#closecart')||e.target.id==='ov')drawer(false);
   if(e.target.closest('#checkout')){if(!cart.length)return;
     const lines=cart.map((i,n)=>`${n+1}. ${i.name} x${i.qty} - ${i.price?fmt(i.price*i.qty):'price to confirm'}`).join('\n');
-    const m=`Hello Cathi's Herbals,\n\nI would like to order:\n\n${lines}\n\nTotal: ${$('#carttotal').textContent}\n\nPlease confirm availability and delivery information.`;
+    const m=`Hello ${window.BRAND},\n\nI would like to order:\n\n${lines}\n\nTotal: ${$('#carttotal').textContent}\n\nPlease confirm availability and delivery information.`;
     window.open('https://wa.me/'+$('#cart').dataset.num+'?text='+encodeURIComponent(m),'_blank')}});
 render();
+
+const top_=document.getElementById('totop');if(top_){addEventListener('scroll',()=>top_.classList.toggle('show',scrollY>500));top_.onclick=()=>scrollTo({top:0,behavior:'smooth'})}
