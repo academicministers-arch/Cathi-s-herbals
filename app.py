@@ -9,14 +9,14 @@ PRODUCTS = json.load(open(os.path.join(BASE, "data", "products.json"), encoding=
 # ---- Edit these details in one place ----
 CONFIG = dict(
     brand="Cathi's Herbals",
-    tagline="Organic, handmade, effective & safe bodycare",
+    tagline="Organic · Handmade · Safe",
     wa_number="256751657887",
     phone="+256 751 657887",
     catalogue="https://wa.me/c/256751657887",
     # Replace with the exact profile links when you have them
     instagram="https://www.instagram.com/",
     facebook="https://www.facebook.com/search/top?q=" + quote("Cathi's Herbals"),
-    handle="Cathi's Herbals",
+    handle="Cathi's Herbals",  # Instagram / Facebook name
 )
 LOCATIONS = [
     ("Kampala", 0.3476, 32.5825), ("Entebbe", 0.0512, 32.4637), ("Jinja", 0.4244, 33.2041),
@@ -30,7 +30,7 @@ def wa(text):
 def order_link(p):
     price = f"UGX {p['price']:,}" if p["price"] else "please confirm price"
     size = f"\nSize: {p['size']}" if p["size"] else ""
-    return wa(f"Hello Cathi's Herbals,\n\nI would like to order:\n\nProduct: {p['name']}{size}\nPrice: {price}\n\nPlease confirm availability and delivery information.")
+    return wa(f"Hello {CONFIG['brand']},\n\nI would like to order:\n\nProduct: {p['name']}{size}\nPrice: {price}\n\nPlease confirm availability and delivery information.")
 
 app.jinja_env.globals.update(order_link=order_link, wa=wa)
 
@@ -39,12 +39,21 @@ def inject():
     woman = "images/hero-woman.jpg" if os.path.exists(os.path.join(BASE, "static", "images", "hero-woman.jpg")) else "images/hero-woman.svg"
     return dict(C=CONFIG, woman=woman, categories=sorted({p["category"] for p in PRODUCTS}))
 
+# Replace the sample entries with real customer feedback (set "sample": False)
+TESTIMONIALS = [
+    {"name": "Sample customer", "text": "Replace this with a real customer review about a Cathi's Herbals product.", "sample": True},
+    {"name": "Sample customer", "text": "Add real testimonials here once customers have shared their feedback.", "sample": True},
+    {"name": "Sample customer", "text": "Each testimonial appears as a card on the home page.", "sample": True},
+]
+
 @app.route("/")
 def home():
-    featured = [p for p in PRODUCTS if p["id"] in (19, 5, 20, 8, 30, 25, 1, 21)]
+    featured = [p for p in PRODUCTS if p["id"] in (19, 5, 20, 8, 30, 25)]
     ids = {"Face & Skin": 5, "Hair Care": 25, "Soaps & Body": 20, "Oils": 19, "Beard & Men": 34, "Wellness": 9}
     catimgs = {c: next(p["image"] for p in PRODUCTS if p["id"] == i) for c, i in ids.items()}
-    return render_template("index.html", featured=featured, catimgs=catimgs, count=len(PRODUCTS))
+    catinfo = [(c, im, sum(p["category"] == c for p in PRODUCTS)) for c, im in catimgs.items()]
+    return render_template("index.html", featured=featured, catinfo=catinfo, count=len(PRODUCTS), locations=LOCATIONS,
+                           key=os.environ.get("MAPTILER_API_KEY", ""), testimonials=TESTIMONIALS, hero=PRODUCTS[18])
 
 @app.route("/products")
 def products():
@@ -86,7 +95,7 @@ def catalogue_text():
                      f"{' | ' + p['size'] if p['size'] else ''} | {p['description'][:180]} | /product/{p['slug']}" for p in PRODUCTS)
 
 def system_prompt():
-    return ("You are Cathi's Assistant, the friendly helper on the Cathi's Herbals website (organic, handmade bodycare in Uganda). "
+    return ("You are Cathi's Assistant, the friendly assistant on the Cathi's Herbals website (organic, handmade bodycare in Uganda). "
             "Use ONLY the catalogue below as your source of truth for products, prices and sizes. If something is not in it, say you don't have that information and suggest asking on WhatsApp "
             f"{CONFIG['phone']}. Never invent ingredients, prices, availability, clinical evidence, medical benefits or delivery guarantees. "
             "Do not diagnose skin conditions or present products as medical treatments; for medical concerns advise seeing a qualified healthcare professional. "
@@ -107,6 +116,9 @@ def fallback(q):
         return f"You can reach us on WhatsApp or phone at {CONFIG['phone']}: {wa_link}"
     if any(w in l for w in ("how do i order", "how to order", "order", "pay", "payment", "checkout")):
         return f"Add items to your cart and tap Checkout on WhatsApp, or press the WhatsApp button on any product. We confirm availability, payment and delivery with you there: {wa_link}"
+    if "price" in l or "cost" in l or "how much" in l:
+        pr = sorted(p["price"] for p in PRODUCTS if p["price"])
+        return f"Prices are in UGX, from about {pr[0]:,} to {pr[-1]:,}. Tell me a product name and I'll share its price, or see the Products page: /products"
     words = [w for w in re.findall(r"[a-z]+", l) if len(w) > 3 and w not in STOP]
     scored = sorted(((sum(w in (p["name"] + " " + p["category"] + " " + p["description"]).lower() for w in words), p) for p in PRODUCTS), key=lambda x: -x[0])
     top = [p for s, p in scored if s > 0][:3]
@@ -114,6 +126,8 @@ def fallback(q):
         lines = [f"- {p['name']} ({'UGX {:,}'.format(p['price']) if p['price'] else 'ask for price'}): /product/{p['slug']}" for p in top]
         extra = "\n\nI can't give medical advice. For skin or health concerns, please see a qualified healthcare professional." if any(m in l for m in MED) else ""
         return "Here is what I found:\n" + "\n".join(lines) + extra
+    if "product" in l or "range" in l or "sell" in l:
+        return "We offer organic, handmade bodycare: " + ", ".join(sorted({p["category"] for p in PRODUCTS})) + ". Tell me what you need, or browse everything here: /products"
     return f"I couldn't find that in our catalogue. You can browse all products on the Products page or ask us on WhatsApp: {wa_link}"
 
 @app.post("/api/chat")

@@ -5,7 +5,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const fmt=t=>esc(t).replace(/(https?:\/\/[^\s<]+|\/product\/[a-z0-9-]+)/g,u=>u[0]==='/'?`<a href="${u}">View product</a>`:`<a href="${u}" target="_blank" rel="noopener">${u.includes('wa.me')?'Chat on WhatsApp':u}</a>`).replace(/\n/g,'<br>');
 function add(role,t){const d=document.createElement('div');d.className='m '+(role==='user'?'user':'bot');d.innerHTML=role==='user'?esc(t):fmt(t);log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
 const save=()=>{try{sessionStorage.setItem('chat',JSON.stringify(hist.slice(-20)))}catch(e){}};
-const greet=()=>add('assistant',"Hello! I'm Cathi's Assistant. I can help you find products, prices, delivery and how to order. What are you looking for?");
+const greet=()=>add('assistant',"Hello! 👋 Welcome to "+(window.BRAND||'Cathi\'s Herbals')+". How can I help you today?");
 hist.length?hist.forEach(m=>add(m.role,m.content)):greet();
 const open=o=>{w.classList.toggle('open',o);if(o)setTimeout(()=>inp.focus(),100)};
 fab.onclick=()=>open(!w.classList.contains('open'));document.getElementById('cclose').onclick=()=>open(false);
