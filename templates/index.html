@@ -29,5 +29,12 @@
 <div class="note" id="info" data-num="{{ C.wa_number }}">Select a town to ask about delivery.</div><a class="btn" style="margin-top:14px" href="{{ url_for('delivery') }}">View Delivery Map &rarr;</a></div>
 <div id="map" data-key="{{ key }}" data-locs='{{ locations|tojson }}'></div></div></div></section>
 
-{% if testimonials %}<section class="testi"><div class="wrap"><div class="stitle"><h2>What Our Customers Say</h2><p>Kind words from our community</p></div><div class="tgrid">{% for t in testimonials %}<figure><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{{ t.text }}</blockquote><figcaption>{{ t.name }}{% if t.sample %} <em>Sample</em>{% endif %}</figcaption></figure>{% endfor %}</div></div></section>{% endif %}
+{% set reviews = testimonials|rejectattr("sample")|list %}
+<section class="testi"><div class="wrap"><div class="stitle"><h2>What Our Customers Say</h2><p>Kind words from our community</p></div>
+{% if reviews %}<div class="tgrid">{% for t in reviews %}<figure><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{{ t.text }}</blockquote><figcaption>{{ t.name }}</figcaption></figure>{% endfor %}</div>
+{% else %}<div style="max-width:720px;margin:0 auto;text-align:center;background:var(--forest);color:#fff;border:2px solid var(--gold);border-radius:var(--r);padding:38px 24px;box-shadow:var(--sh)">
+<div class="stars" style="font-size:1.4rem;color:var(--gold2)" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+<h3 style="color:#fff;margin:10px 0 8px;font-size:1.6rem">Customer Reviews Coming Soon</h3>
+<p style="margin:0 0 20px">Tried one of our products? We would love to hear from you.</p>
+<a class="btn wa" target="_blank" rel="noopener" href="{{ wa('Hello ' ~ C.brand ~ ', I would like to share a review.') }}"><img src="{{ url_for('static',filename='icons/whatsapp.svg') }}" alt="">Share Your Review</a></div>{% endif %}</div></section>
 {% endblock %}
