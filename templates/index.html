@@ -6,7 +6,7 @@
 <p>{{ C.brand }} brings you organic, handmade bodycare made in Uganda &mdash; from healing oils to brightening soaps. Nourish, protect and glow, naturally.</p>
 <div class="btns"><a class="btn big" href="{{ url_for('products') }}">Shop Now</a><a class="btn alt big" target="_blank" rel="noopener" href="{{ wa('Hello ' ~ C.brand ~ ', I would like to order.') }}"><img class="g" src="{{ url_for('static',filename='icons/whatsapp.svg') }}" alt="">WhatsApp Order</a></div>
 <div class="trust"><span>{{ ic('leaf',30) }}<b>Organic<br>Ingredients</b></span><span>{{ ic('shield',30) }}<b>Petroleum &amp; Paraben<br>Free</b></span><span>{{ ic('hand',30) }}<b>Handmade<br>in Uganda</b></span></div></div>
-<a class="pcard" href="{{ url_for('product',slug=hero.slug) }}"><img src="{{ url_for('static',filename=hero.image) }}" alt="{{ hero.name }}"><div><small>Featured</small><b>{{ hero.name }}</b><span>{% if hero.price %}UGX {{ '{:,}'.format(hero.price) }}{% endif %}</span><u>View Details &rarr;</u></div></a>
+<a class="pcard" href="{{ url_for('product',slug=hero.slug) }}"><img src="{{ url_for('static',filename=hero.thumb) }}" alt="{{ hero.name }}"><div><small>Featured</small><b>{{ hero.name }}</b><span>{% if hero.price %}UGX {{ '{:,}'.format(hero.price) }}{% endif %}</span><u>View Details &rarr;</u></div></a>
 <p class="slogan">Glow Naturally&hellip;<br>Live Beautifully</p></div></section>
 
 <section class="about"><div class="wrap abgrid"><img class="abimg" src="{{ url_for('static',filename='images/about-ingredients.jpg') }}" alt="Natural ingredients" loading="lazy">

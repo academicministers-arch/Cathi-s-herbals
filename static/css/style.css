@@ -29,7 +29,7 @@ section{padding:72px 0}.stitle{text-align:center;margin-bottom:38px}.stitle h2{f
 .card .im{aspect-ratio:4/4.6;background:#f3efe9;overflow:hidden;display:block}.card .im img{width:100%;height:100%;object-fit:cover;transition:.5s}.card:hover .im img{transform:scale(1.05)}.card .bd{padding:16px;display:flex;flex-direction:column;gap:5px;flex:1;text-align:center}.card h3{font-size:1.15rem;margin:0}
 .cat{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}.desc{font-size:.8rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}.size{font-size:.74rem;color:var(--ink);font-weight:500}
 .price{font-weight:700;color:var(--forest2);margin-top:auto;font-size:1.1rem}.card .row{display:flex;gap:8px;margin-top:6px}.card .btn{padding:10px 12px;font-size:.72rem;flex:1}
-.avail{display:inline-block;background:#e4f2da;color:var(--forest2);font-weight:600;font-size:.85rem;padding:4px 14px;border-radius:20px;margin:6px 0}.avail.sm{font-size:.6rem;padding:2px 8px;margin:0 0 0 6px;letter-spacing:.04em;text-transform:none;vertical-align:middle}
+.avail{display:inline-block;background:#e4f2da;color:var(--forest2);font-weight:600;font-size:.85rem;padding:4px 14px;border-radius:20px;margin:6px 0}.avail.sm{font-size:.7rem;padding:2px 8px;margin:0 0 0 6px;letter-spacing:.04em;text-transform:none;vertical-align:middle}
 /* why (deep green) */
 .why{background:radial-gradient(circle at 15% 0,#2b6a2f,var(--forest) 60%);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold)}.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}.feat div{background:#ffffff12;border:1px solid #ffffff26;border-radius:var(--r);padding:30px 22px;text-align:center;color:#e3efdc;transition:.3s}.feat div:hover{background:#ffffff1c;transform:translateY(-4px)}.feat .ic{color:var(--gold2);margin-bottom:12px}.feat b{display:block;font:700 1.2rem 'Playfair Display';color:#fff;margin-bottom:6px}.feat span{font-size:.86rem}
 /* showcase */
@@ -146,7 +146,7 @@ button,.btn,.chip,select,input,summary{touch-action:manipulation}
   .page-head{padding:40px 0}
   .box{padding:20px}.dbox{padding:18px;border-radius:20px}.dh h2{font-size:1.4rem}.dh .ic{width:40px;height:40px}
   #map,.deliv #map{height:320px}
-  .tools{flex-direction:column}.tools input,.tools select{width:100%;min-width:0}
+  .tools{flex-direction:column;align-items:stretch}.tools input,.tools select{flex:none;width:100%;min-width:0;height:auto}
   .dbtns .btn{flex:1 1 100%}.detail .p{font-size:1.6rem}
   .cats{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;margin:0 -16px;padding-left:16px;padding-right:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}.cats .chip{flex:none}
   .f input,.f textarea,.tools input,.tools select,.maptools input,#chat form input{font-size:16px}
@@ -169,7 +169,7 @@ button,.btn,.chip,select,input,summary{touch-action:manipulation}
 @media(max-width:380px){
   .bt small{display:none}.bt strong{font-size:1.25rem}
   .hero h1{font-size:2rem}
-  .grid,.grid.f3{gap:10px}.card h3{font-size:.88rem}.desc{font-size:.74rem}
+  .grid,.grid.f3{gap:10px}.card h3{font-size:.95rem}
   .pcard{display:none}
   .btn.big{padding:12px 20px}
   .stitle h2{font-size:1.5rem}
@@ -197,3 +197,42 @@ button,.btn,.chip,select,input,summary{touch-action:manipulation}
 
 /* ---- Accessibility: respect reduced motion ---- */
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* =====================================================================
+   READABILITY + PHOTO QUALITY
+   Larger, darker text; accessible gold; photos shown whole (never cropped) on a soft cream card
+   ===================================================================== */
+:root{--muted:#46543f;--gold-text:#86600f;--photo-bg:#f7f3ea}
+body{line-height:1.65}
+.cat,.pcard small,.pcard u,.stars{color:var(--gold-text)}
+.cat{font-size:.74rem}
+.card .im{aspect-ratio:4/5;background:var(--photo-bg);display:flex;align-items:center;justify-content:center}
+.card .im img{width:100%;height:100%;object-fit:contain;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.card:hover .im img{transform:scale(1.03)}
+.card .bd{padding:18px 16px;gap:8px}
+.card h3{font-size:1.2rem;line-height:1.25}
+.desc{font-size:.92rem;line-height:1.55;color:var(--muted);-webkit-line-clamp:3}
+.size{font-size:.84rem;color:var(--ink)}
+.price{font-size:1.15rem}
+.card .btn{font-size:.78rem}
+.note{font-size:.88rem}
+/* product page */
+.detail .big{background:var(--photo-bg)}
+.detail .big img{width:100%;aspect-ratio:4/5;max-height:none;object-fit:contain;display:block}
+.detail h1{line-height:1.2;margin:.15em 0 .25em}
+.detail .lead{font-size:1.1rem;line-height:1.75;color:var(--ink);margin:.4em 0 1.1em}
+.detail h2.sub{font:700 1.15rem 'Playfair Display',serif;color:var(--forest);margin:1.2em 0 .6em}
+.benefits{list-style:none;padding:0;margin:0 0 1.2em;display:grid;gap:11px}
+.benefits li{position:relative;padding-left:34px;font-size:1.02rem;line-height:1.5;color:var(--ink)}
+.benefits li:before{content:"";position:absolute;left:0;top:.12em;width:22px;height:22px;border-radius:50%;background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e8b3a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/13px no-repeat}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 1.3em}
+.chipinfo{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:7px 16px;font-size:.92rem}
+.chipinfo.ok{background:var(--sage);border-color:#cfe3b0;color:var(--forest2);font-weight:600}
+.disclaimer{margin-top:20px;line-height:1.55}
+@media(max-width:600px){
+  .card h3{font-size:1.02rem}
+  .desc{font-size:.86rem;-webkit-line-clamp:4}
+  .card .btn{font-size:.76rem}
+  .detail .lead{font-size:1.04rem}
+  .benefits li{font-size:1rem}
+}

@@ -6,6 +6,9 @@ from flask import Flask, render_template, abort, request, jsonify, send_from_dir
 app = Flask(__name__)
 BASE = os.path.dirname(os.path.abspath(__file__))
 PRODUCTS = json.load(open(os.path.join(BASE, "data", "products.json"), encoding="utf-8"))
+for _p in PRODUCTS:   # lighter picture for cards/cart/categories (made by tools/process_images.py); falls back to the full image
+    _t = "images/products/thumbs/" + os.path.basename(_p["image"])
+    _p["thumb"] = _t if os.path.exists(os.path.join(BASE, "static", _t)) else _p["image"]
 
 # ---- Edit these details in one place ----
 CONFIG = dict(
@@ -69,7 +72,7 @@ TESTIMONIALS = [
 def home():
     featured = [p for p in PRODUCTS if p["id"] in (19, 5, 20, 8, 30, 25)]
     ids = {"Face & Skin": 5, "Hair Care": 25, "Soaps & Body": 20, "Oils": 19, "Beard & Men": 34, "Wellness": 9}
-    catimgs = {c: next(p["image"] for p in PRODUCTS if p["id"] == i) for c, i in ids.items()}
+    catimgs = {c: next(p["thumb"] for p in PRODUCTS if p["id"] == i) for c, i in ids.items()}
     catinfo = [(c, im, sum(p["category"] == c for p in PRODUCTS)) for c, im in catimgs.items()]
     return render_template("index.html", featured=featured, catinfo=catinfo, count=len(PRODUCTS), locations=LOCATIONS,
                            key=os.environ.get("MAPTILER_API_KEY", ""), testimonials=TESTIMONIALS, hero=PRODUCTS[18])

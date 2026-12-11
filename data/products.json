@@ -6,18 +6,30 @@
   "price": 90000,
   "size": "500g",
   "category": "Soaps & Body",
-  "description": "Moroccan-style exfoliating soap paste with ginger and walnut. Exfoliant, cleanser, brightener, purifier and moisturiser all in one organic aqueous soap paste with walnut scrub powder.",
-  "image": "images/products/exfoliating-soap-paste-scrub-moroccan-st.jpg"
+  "description": "A Moroccan-style organic soap paste with ginger and walnut scrub powder. Cleanses, exfoliates and brightens for smooth, refreshed skin.",
+  "image": "images/products/exfoliating-soap-paste-scrub-moroccan-st.jpg",
+  "benefits": [
+   "Exfoliates and deeply cleanses",
+   "Brightens and purifies the skin",
+   "Moisturises as it cleanses",
+   "Organic aqueous soap paste with walnut scrub powder"
+  ]
  },
  {
   "id": 2,
   "slug": "cathi-s-acne-buster-soap",
-  "name": "Cathi's Acne buster soap",
+  "name": "Cathi's Acne Buster Soap",
   "price": 17000,
   "size": null,
   "category": "Soaps & Body",
-  "description": "Inhibits acne,inflammation. Heals,strengthens, tightens and soothes skin. Best for oily troubled and damaged skin. Now with clove, turmeric and qasil extracts. Good for clarifying and as a cleanser bar.",
-  "image": "images/products/cathi-s-acne-buster-soap.jpg"
+  "description": "A cleansing bar for oily, troubled and damaged skin, now made with clove, turmeric and qasil extracts. Helps clarify skin and calm inflammation.",
+  "image": "images/products/cathi-s-acne-buster-soap.jpg",
+  "benefits": [
+   "Helps reduce acne and inflammation",
+   "Soothes, strengthens and tightens skin",
+   "Ideal for oily, troubled or damaged skin",
+   "Now with clove, turmeric and qasil extracts"
+  ]
  },
  {
   "id": 3,
@@ -26,8 +38,11 @@
   "price": 38000,
   "size": null,
   "category": "Hair Care",
-  "description": "Made with hair-loving herbs and oils.",
-  "image": "images/products/cathi-s-herbals-hair-conditioner-cream.jpg"
+  "description": "A nourishing conditioning cream made with hair-loving herbs and oils.",
+  "image": "images/products/cathi-s-herbals-hair-conditioner-cream.jpg",
+  "benefits": [
+   "Made with herbs and oils chosen for hair care"
+  ]
  },
  {
   "id": 4,
@@ -36,18 +51,29 @@
   "price": null,
   "size": null,
   "category": "Oils",
-  "description": "Our glow and brightening agent. Delivers vitamins and minerals without clogging your pores. Clogged pores lead to blackheads and more issues. The family go-to for wounds and bruises. Ekigaji!!.",
-  "image": "images/products/organic-aloevera-oil.jpg"
+  "description": "Our glow and brightening oil, rich in vitamins and minerals and light enough not to clog pores. A trusted family favourite for everyday skin care (Ekigaji).",
+  "image": "images/products/organic-aloevera-oil.jpg",
+  "benefits": [
+   "Brightens and adds a natural glow",
+   "Delivers vitamins and minerals to the skin",
+   "Lightweight and non-clogging, to help keep skin clear"
+  ]
  },
  {
   "id": 5,
   "slug": "glow-facial-serum",
-  "name": "Glow facial serum",
+  "name": "Glow Facial Serum",
   "price": 35000,
   "size": null,
   "category": "Face & Skin",
-  "description": "Packed with hydrators, flavonoids, nutrients and antioxidants. Has pro collagen properties. Best used at night to rejuvenate skin. Glow up with the season!.",
-  "image": "images/products/glow-facial-serum.jpg"
+  "description": "A night-time facial serum packed with hydrators, flavonoids, nutrients and antioxidants, with pro-collagen properties to help rejuvenate skin.",
+  "image": "images/products/glow-facial-serum.jpg",
+  "benefits": [
+   "Hydrates and nourishes",
+   "Rich in flavonoids and antioxidants",
+   "Pro-collagen properties",
+   "Best used at night"
+  ]
  },
  {
   "id": 6,
@@ -56,18 +82,29 @@
   "price": 20000,
   "size": "100g",
   "category": "Face & Skin",
-  "description": "Time tested healing Aloevera gel gives you toned dewy skin It locks in moisture while cooling, healing and feeding skin. This beautiful , frosty, portable squeeze bottle is handbag worthy.",
-  "image": "images/products/aloevera-gel.jpg"
+  "description": "A time-tested aloe vera gel that locks in moisture while cooling and soothing, for toned, dewy-looking skin. Comes in a frosted, portable squeeze bottle that fits in any handbag.",
+  "image": "images/products/aloevera-gel.jpg",
+  "benefits": [
+   "Locks in moisture",
+   "Cools, soothes and nourishes skin",
+   "Leaves skin toned and dewy",
+   "Portable squeeze bottle"
+  ]
  },
  {
   "id": 7,
   "slug": "beard-groomer-bar",
-  "name": "Beard groomer bar",
+  "name": "Beard Groomer Bar",
   "price": 20000,
   "size": "100g",
   "category": "Beard & Men",
-  "description": "Made with organic cold-pressed oils and herbs to safely groom, strengthen and cleanse your beard.",
-  "image": "images/products/beard-groomer-bar.jpg"
+  "description": "A solid grooming bar made with organic cold-pressed oils and herbs to cleanse, strengthen and groom your beard safely.",
+  "image": "images/products/beard-groomer-bar.jpg",
+  "benefits": [
+   "Cleanses and grooms",
+   "Helps strengthen the beard",
+   "Made with organic cold-pressed oils and herbs"
+  ]
  },
  {
   "id": 8,
@@ -76,8 +113,14 @@
   "price": 50000,
   "size": null,
   "category": "Face & Skin",
-  "description": "Organically grown and sourced clay and ancient herbal mask. Now with hydrating sea weed to feed skin. Deeply cleansing, stimulating for bright glowing, refined unclogged pores, firmness, elasticity, regenerated cells.",
-  "image": "images/products/clay-and-herb-facial-mask-now-with-hydra.jpg"
+  "description": "An organically grown and sourced clay and herbal mask, now enriched with hydrating seaweed. Deep-cleanses for a brighter, firmer, more refined complexion.",
+  "image": "images/products/clay-and-herb-facial-mask-now-with-hydra.jpg",
+  "benefits": [
+   "Deeply cleanses and unclogs pores",
+   "Brightens and refines skin",
+   "Supports firmness, elasticity and skin renewal",
+   "Now with hydrating seaweed"
+  ]
  },
  {
   "id": 9,
@@ -86,8 +129,14 @@
   "price": 20000,
   "size": null,
   "category": "Wellness",
-  "description": "Multi vitamin, Multi mineral, Electrolyte-laden, wonder fruit, organic, natural, not sprayed, prebiotic, accessible.",
-  "image": "images/products/cathi-s-organic-baobab-fruit-powder.jpg"
+  "description": "Pure organic baobab fruit powder: a natural, unsprayed superfruit that is rich in vitamins, minerals and electrolytes, and acts as a prebiotic.",
+  "image": "images/products/cathi-s-organic-baobab-fruit-powder.jpg",
+  "benefits": [
+   "Multi-vitamin and multi-mineral",
+   "Naturally rich in electrolytes",
+   "Prebiotic",
+   "Organic and not sprayed"
+  ]
  },
  {
   "id": 10,
@@ -96,8 +145,13 @@
   "price": 15000,
   "size": null,
   "category": "Soaps & Body",
-  "description": "Infused with healing soothing herbs like Chamomile. Made with saponified cold-pressed oils. Carefully crafted to sooth and care for baby's skin.",
-  "image": "images/products/chamomile-baby-soap.jpg"
+  "description": "A gentle baby soap infused with soothing herbs such as chamomile and made with saponified cold-pressed oils, to cleanse and care for baby's skin.",
+  "image": "images/products/chamomile-baby-soap.jpg",
+  "benefits": [
+   "Infused with chamomile and soothing herbs",
+   "Made with cold-pressed oils",
+   "Carefully crafted for baby's skin"
+  ]
  },
  {
   "id": 11,
@@ -106,38 +160,57 @@
   "price": 80000,
   "size": "100g",
   "category": "Soaps & Body",
-  "description": "Pure Somali qasil powder for 100gms.",
-  "image": "images/products/qasil-powder-mask-scrub.jpg"
+  "description": "Pure Somali qasil powder (100g), a traditional herbal powder that can be used as a mask or a scrub.",
+  "image": "images/products/qasil-powder-mask-scrub.jpg",
+  "benefits": [
+   "100% pure Somali qasil powder",
+   "Use as a mask or a scrub"
+  ]
  },
  {
   "id": 12,
   "slug": "lip-balm-jar",
-  "name": "Lip balm jar",
+  "name": "Lip Balm Jar",
   "price": 15000,
   "size": null,
   "category": "Soaps & Body",
-  "description": "Self-preserving organic plant ingredients with bees wax. No chemical preservatives, petroleum-free.",
-  "image": "images/products/lip-balm-jar.jpg"
+  "description": "A nourishing lip balm made from self-preserving organic plant ingredients and beeswax. Petroleum-free, with no chemical preservatives.",
+  "image": "images/products/lip-balm-jar.jpg",
+  "benefits": [
+   "Organic plant ingredients with beeswax",
+   "No chemical preservatives",
+   "Petroleum-free"
+  ]
  },
  {
   "id": 13,
   "slug": "moisturising-body-lotion",
-  "name": "Moisturising body lotion",
+  "name": "Moisturising Body Lotion",
   "price": 20000,
   "size": "100g",
   "category": "Soaps & Body",
-  "description": "Nurture your skin safely, effectively & timelessly. cold-pressed oils, herbs and safe preservatives. Contains no petroleum, no parabens. Lightly scented with soft peach.",
-  "image": "images/products/moisturising-body-lotion.jpg"
+  "description": "A gentle everyday body lotion made with cold-pressed oils, herbs and safe preservatives, lightly scented with soft peach.",
+  "image": "images/products/moisturising-body-lotion.jpg",
+  "benefits": [
+   "Petroleum-free and paraben-free",
+   "Made with cold-pressed oils and herbs",
+   "Lightly scented with soft peach"
+  ]
  },
  {
   "id": 14,
   "slug": "anti-aging-soap",
-  "name": "Anti aging soap",
+  "name": "Anti-Ageing Soap",
   "price": 20000,
   "size": null,
   "category": "Soaps & Body",
-  "description": "Organic anti aging soap. Pennywort, aloevera, green tea, panthenol heal skin tissue naturally. Ylang-ylang cleanses, strengthens and regenerates skin. Hyaluronic acid plumps skin.",
-  "image": "images/products/anti-aging-soap.jpg"
+  "description": "An organic soap made with pennywort, aloe vera, green tea and panthenol to care for skin naturally, with ylang-ylang to cleanse and hyaluronic acid to plump.",
+  "image": "images/products/anti-aging-soap.jpg",
+  "benefits": [
+   "Pennywort, aloe vera, green tea and panthenol",
+   "Ylang-ylang cleanses and strengthens skin",
+   "Hyaluronic acid plumps skin"
+  ]
  },
  {
   "id": 15,
@@ -146,18 +219,28 @@
   "price": 30000,
   "size": null,
   "category": "Hair Care",
-  "description": "Carefully crafted with organic ingredients to nourish, strengthen, condition, maintain your hair and scalp.",
-  "image": "images/products/cathi-s-herbals-hair-pomade.jpg"
+  "description": "A pomade made with organic ingredients to nourish, strengthen, condition and maintain your hair and scalp.",
+  "image": "images/products/cathi-s-herbals-hair-pomade.jpg",
+  "benefits": [
+   "Nourishes and strengthens",
+   "Conditions hair and scalp",
+   "Made with organic ingredients"
+  ]
  },
  {
   "id": 16,
   "slug": "organic-non-fluoride-tooth-powder",
-  "name": "Organic non-fluoride tooth powder",
+  "name": "Organic Non-Fluoride Tooth Powder",
   "price": 28000,
   "size": null,
   "category": "Wellness",
-  "description": "Dry ingredients to help with gingivitis, pain relief, whitening, oral health, bad breath, infections and disease. Improved with good old frankincense.",
-  "image": "images/products/organic-non-fluoride-tooth-powder.jpg"
+  "description": "A fluoride-free tooth powder made from dry organic ingredients, enhanced with frankincense, for a clean and fresh mouth.",
+  "image": "images/products/organic-non-fluoride-tooth-powder.jpg",
+  "benefits": [
+   "Supports oral health and fresh breath",
+   "Helps whiten teeth",
+   "Fluoride-free, with frankincense"
+  ]
  },
  {
   "id": 17,
@@ -166,7 +249,7 @@
   "price": 30000,
   "size": null,
   "category": "Wellness",
-  "description": "Helps alleviate headache, muscle ache,joint pain and much more.",
+  "description": "A pure organic peppermint essential oil, traditionally used to help ease headaches, muscle aches and joint discomfort.",
   "image": "images/products/organic-peppermint-essential-oil.jpg"
  },
  {
@@ -176,28 +259,43 @@
   "price": 35000,
   "size": null,
   "category": "Oils",
-  "description": "Cold-pressed, suitable for food preparation, skin oil, hair oil.",
-  "image": "images/products/organic-coconut-oil.jpg"
+  "description": "Cold-pressed organic coconut oil that works hard: use it in food preparation, as a skin oil or as a hair oil.",
+  "image": "images/products/organic-coconut-oil.jpg",
+  "benefits": [
+   "Cold-pressed",
+   "Suitable for food preparation",
+   "Can be used on skin and hair"
+  ]
  },
  {
   "id": 19,
   "slug": "healing-youthing-oil-blend",
-  "name": "Healing-youthing oil blend",
+  "name": "Healing-Youthing Oil Blend",
   "price": 45000,
   "size": null,
   "category": "Oils",
-  "description": "Hand-crafted with luxurious healing oils like frankincense, myrrh and pennywort to keep skin at its best.",
-  "image": "images/products/healing-youthing-oil-blend.jpg"
+  "description": "A luxurious, hand-crafted blend of healing oils, including frankincense, myrrh and pennywort, to keep your skin looking its best.",
+  "image": "images/products/healing-youthing-oil-blend.jpg",
+  "benefits": [
+   "Frankincense, myrrh and pennywort",
+   "Hand-crafted with healing oils"
+  ]
  },
  {
   "id": 20,
   "slug": "kojic-acid-brightening--depigmenting-soap",
-  "name": "Kojic Acid Brightening /Depigmenting Soap",
+  "name": "Kojic Acid Brightening & Depigmenting Soap",
   "price": 20000,
   "size": null,
   "category": "Soaps & Body",
-  "description": "Fades spots, brightens skin, treats melasma inhibits appearance of scars and post-acne marks.",
-  "image": "images/products/kojic-acid-brightening-depigmenting-soap.jpg"
+  "description": "A brightening soap with kojic acid that helps fade dark spots, even out skin tone and reduce the look of scars and post-acne marks.",
+  "image": "images/products/kojic-acid-brightening-depigmenting-soap.jpg",
+  "benefits": [
+   "Helps fade dark spots",
+   "Brightens skin tone",
+   "Helps with melasma",
+   "Reduces the appearance of scars and post-acne marks"
+  ]
  },
  {
   "id": 21,
@@ -206,8 +304,12 @@
   "price": 35000,
   "size": "100ml",
   "category": "Oils",
-  "description": "Organic cold-infused Aloevera oil carefully formulated to retain all skin-friendly compounds.",
-  "image": "images/products/aloe-vera-oil.jpg"
+  "description": "An organic, cold-infused aloe vera oil, carefully formulated to retain all of aloe's skin-friendly compounds.",
+  "image": "images/products/aloe-vera-oil.jpg",
+  "benefits": [
+   "Organic aloe vera, cold-infused",
+   "Retains skin-friendly compounds"
+  ]
  },
  {
   "id": 22,
@@ -216,8 +318,12 @@
   "price": 90000,
   "size": null,
   "category": "Face & Skin",
-  "description": "Healing, soothing, moisturising, safe botanical combo.",
-  "image": "images/products/psoriasis-eczema-aid-combo.jpg"
+  "description": "A safe botanical combo created to soothe, moisturise and care for skin prone to eczema and psoriasis.",
+  "image": "images/products/psoriasis-eczema-aid-combo.jpg",
+  "benefits": [
+   "Soothing and moisturising",
+   "Safe botanical formula"
+  ]
  },
  {
   "id": 23,
@@ -226,18 +332,30 @@
   "price": 20000,
   "size": "100ml",
   "category": "Face & Skin",
-  "description": "Extremely sensitive skin? Rose water maintains skin pH, controls excess oil & acne,hydrates, plumps,minimises pores.Soothes skin irritation, prevents infections. Nurtures hair.",
-  "image": "images/products/organic-rose-water-toner.jpg"
+  "description": "A soothing rose water toner, ideal for sensitive skin. Helps maintain skin's natural pH, balance oil, hydrate and minimise the look of pores.",
+  "image": "images/products/organic-rose-water-toner.jpg",
+  "benefits": [
+   "Helps maintain skin's natural pH",
+   "Controls excess oil and helps keep breakouts in check",
+   "Hydrates, plumps and minimises pores",
+   "Soothes irritation; can also be used to nurture hair"
+  ]
  },
  {
   "id": 24,
   "slug": "pennywort-centella-asiatica",
-  "name": "Pennywort/Centella Asiatica",
+  "name": "Pennywort (Centella Asiatica)",
   "price": 35000,
   "size": "100ml",
   "category": "Face & Skin",
-  "description": "Manages eczema, Psoriasis, stretch marks, blemishes. Improves dry skin,reduces cellulite, lowers inflammation, speeds skin healing, minimises acne, firms, boosts collagen production, improves skin elasticity.",
-  "image": "images/products/pennywort-centella-asiatica.jpg"
+  "description": "Skin care with pennywort, known for supporting collagen production and skin elasticity while calming inflammation and helping skin recover.",
+  "image": "images/products/pennywort-centella-asiatica.jpg",
+  "benefits": [
+   "Helps with dry skin, blemishes and stretch marks",
+   "Boosts collagen and improves elasticity",
+   "Calms inflammation and speeds skin recovery",
+   "Soothes eczema- and psoriasis-prone skin"
+  ]
  },
  {
   "id": 25,
@@ -246,8 +364,14 @@
   "price": 60000,
   "size": null,
   "category": "Hair Care",
-  "description": "Detox, Condition, Nourish, Grow, Feed, Shine Strengthen your hair/glory. Secret ingredients include Qasil/jujube and Bringraj.",
-  "image": "images/products/cathi-s-organic-hair-mask-herbs.jpg"
+  "description": "An organic herbal hair mask that detoxes, conditions, nourishes and strengthens for shiny, healthy-looking hair. Made with qasil (jujube) and bhringraj.",
+  "image": "images/products/cathi-s-organic-hair-mask-herbs.jpg",
+  "benefits": [
+   "Detoxes and conditions",
+   "Nourishes and feeds hair",
+   "Adds shine and strength",
+   "With qasil (jujube) and bhringraj"
+  ]
  },
  {
   "id": 26,
@@ -256,7 +380,7 @@
   "price": 40000,
   "size": "100g",
   "category": "Wellness",
-  "description": "Blend of organic loose leaf,roots,blossoms & bark for great flavour and health.",
+  "description": "An organic blend of loose leaves, roots, blossoms and bark, crafted for great flavour and wellness.",
   "image": "images/products/loose-leaf-tea-blend-for.jpg"
  },
  {
@@ -266,48 +390,75 @@
   "price": null,
   "size": null,
   "category": "Soaps & Body",
-  "description": "Formulated with natural ingredients to heal, repair, moisturise and protect your hands. Packed in a cute convenient bag-worthy bottle.",
-  "image": "images/products/hand-butter.jpg"
+  "description": "A rich hand butter made with natural ingredients to repair, moisturise and protect your hands, in a compact, handbag-friendly pack.",
+  "image": "images/products/hand-butter.jpg",
+  "benefits": [
+   "Moisturises and protects",
+   "Made with natural ingredients",
+   "Compact and easy to carry"
+  ]
  },
  {
   "id": 28,
   "slug": "castor-oil",
-  "name": "Castor oil",
+  "name": "Castor Oil",
   "price": 25000,
   "size": "100ml",
   "category": "Oils",
-  "description": "For sensitive, acne-prone , dry skin, hair and scalp. Helps manage psoriasis, dermatitis. Great for compresses and wraps to deal with internal inflammation.",
-  "image": "images/products/castor-oil.jpg"
+  "description": "Pure castor oil for skin, hair and scalp, well suited to sensitive, acne-prone and dry skin. Also ideal for compresses and wraps.",
+  "image": "images/products/castor-oil.jpg",
+  "benefits": [
+   "Suited to sensitive, acne-prone and dry skin",
+   "Nourishes hair and scalp",
+   "Helps soothe skin prone to psoriasis and dermatitis",
+   "Great for compresses and wraps"
+  ]
  },
  {
   "id": 29,
   "slug": "shampoo-bar",
-  "name": "Shampoo bar",
+  "name": "Shampoo Bar",
   "price": 20000,
   "size": null,
   "category": "Hair Care",
-  "description": "Handcrafted with essential oils, food oils, herbs to retain all the moisturising glycerine, quality and nutrients. Made to give your hair premium experience.",
-  "image": "images/products/shampoo-bar.jpg"
+  "description": "A handcrafted shampoo bar made with essential oils, food oils and herbs, retaining natural glycerine and nutrients for a premium hair-wash experience.",
+  "image": "images/products/shampoo-bar.jpg",
+  "benefits": [
+   "Retains natural glycerine for moisture",
+   "Made with essential oils, food oils and herbs",
+   "Handcrafted"
+  ]
  },
  {
   "id": 30,
   "slug": "alopecia-aid-oil-blend",
-  "name": "Alopecia-aid oil blend",
+  "name": "Alopecia-Aid Oil Blend",
   "price": 95000,
   "size": null,
   "category": "Hair Care",
-  "description": "Contains hair friendly herbs like saw palmetto, bringraj, chebe, indigo. It has oils like pumpkin, coconut, castor that inhibit the production of DHT a hormone linked to hair loss.",
-  "image": "images/products/alopecia-aid-oil-blend.jpg"
+  "description": "A hair-care oil blend with saw palmetto, bhringraj, chebe and indigo, plus pumpkin, coconut and castor oils.",
+  "image": "images/products/alopecia-aid-oil-blend.jpg",
+  "benefits": [
+   "Saw palmetto, bhringraj, chebe and indigo",
+   "Pumpkin, coconut and castor oils",
+   "Formulated to help limit DHT, a hormone linked to hair loss"
+  ]
  },
  {
   "id": 31,
   "slug": "rosemary-hydrosol-toner-and-skin-aid",
-  "name": "Rosemary hydrosol Toner and skin aid",
+  "name": "Rosemary Hydrosol Toner & Skin Aid",
   "price": 35000,
   "size": null,
   "category": "Face & Skin",
-  "description": "Safely balances natural oils, refreshes, purifies , tones skin, stimulates blood flow giving face a youthful look. Ideal for normal to oily skin care.",
-  "image": "images/products/rosemary-hydrosol-toner-and-skin-aid.jpg"
+  "description": "A refreshing rosemary hydrosol that balances skin's natural oils, purifies and tones, and boosts circulation for a youthful look. Ideal for normal to oily skin.",
+  "image": "images/products/rosemary-hydrosol-toner-and-skin-aid.jpg",
+  "benefits": [
+   "Balances natural oils",
+   "Refreshes, purifies and tones",
+   "Stimulates blood flow for a youthful look",
+   "Ideal for normal to oily skin"
+  ]
  },
  {
   "id": 32,
@@ -316,18 +467,27 @@
   "price": 35000,
   "size": "30ml",
   "category": "Oils",
-  "description": "Organic Tea tree for topical use. Deals with skin issues like fungal and bacteria infections. Bottled in dark glass for longer shelf life.",
-  "image": "images/products/cathi-s-tea-tree-essential-oil.jpg"
+  "description": "Organic tea tree essential oil for topical use, traditionally used for skin prone to fungal and bacterial problems. Bottled in dark glass for a longer shelf life.",
+  "image": "images/products/cathi-s-tea-tree-essential-oil.jpg",
+  "benefits": [
+   "Organic, for topical use",
+   "Dark glass bottle protects the oil",
+   "Supports skin prone to fungal and bacterial issues"
+  ]
  },
  {
   "id": 33,
   "slug": "oud-salo-oil-perfume",
-  "name": "Oud Salo oil perfume",
+  "name": "Oud Salo Oil Perfume",
   "price": 25000,
   "size": null,
   "category": "Oils",
-  "description": "Niche oil perfume with real Arabian Oud and other natural notes.",
-  "image": "images/products/oud-salo-oil-perfume.jpg"
+  "description": "A niche oil perfume made with real Arabian oud and other natural notes.",
+  "image": "images/products/oud-salo-oil-perfume.jpg",
+  "benefits": [
+   "Real Arabian oud",
+   "Natural notes"
+  ]
  },
  {
   "id": 34,
@@ -336,7 +496,12 @@
   "price": 35000,
   "size": "100g",
   "category": "Beard & Men",
-  "description": "Made with cold-pressed oils, bees wax and essential oils to condition and maintain your beard.",
-  "image": "images/products/beard-balm.jpg"
+  "description": "A conditioning beard balm made with cold-pressed oils, beeswax and essential oils to condition and maintain your beard.",
+  "image": "images/products/beard-balm.jpg",
+  "benefits": [
+   "Conditions and maintains your beard",
+   "Cold-pressed oils and beeswax",
+   "Enriched with essential oils"
+  ]
  }
 ]
