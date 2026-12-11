@@ -1,0 +1,141 @@
+import json, os, re, time
+from urllib.parse import quote
+from flask import Flask, render_template, abort, request, jsonify
+
+app = Flask(__name__)
+BASE = os.path.dirname(os.path.abspath(__file__))
+PRODUCTS = json.load(open(os.path.join(BASE, "data", "products.json"), encoding="utf-8"))
+
+# ---- Edit these details in one place ----
+CONFIG = dict(
+    brand="Cathi's Herbals",
+    tagline="Organic, handmade, effective & safe bodycare",
+    wa_number="256751657887",
+    phone="+256 751 657887",
+    catalogue="https://wa.me/c/256751657887",
+    # Replace with the exact profile links when you have them
+    instagram="https://www.instagram.com/",
+    facebook="https://www.facebook.com/search/top?q=" + quote("Cathi's Herbals"),
+    handle="Cathi's Herbals",
+)
+LOCATIONS = [
+    ("Kampala", 0.3476, 32.5825), ("Entebbe", 0.0512, 32.4637), ("Jinja", 0.4244, 33.2041),
+    ("Masaka", -0.3136, 31.7409), ("Mbarara", -0.6072, 30.6545), ("Mbale", 1.0821, 34.1751),
+    ("Gulu", 2.7746, 32.2990), ("Fort Portal", 0.6710, 30.2750),
+]
+
+def wa(text):
+    return f"https://wa.me/{CONFIG['wa_number']}?text={quote(text)}"
+
+def order_link(p):
+    price = f"UGX {p['price']:,}" if p["price"] else "please confirm price"
+    size = f"\nSize: {p['size']}" if p["size"] else ""
+    return wa(f"Hello Cathi's Herbals,\n\nI would like to order:\n\nProduct: {p['name']}{size}\nPrice: {price}\n\nPlease confirm availability and delivery information.")
+
+app.jinja_env.globals.update(order_link=order_link, wa=wa)
+
+@app.context_processor
+def inject():
+    woman = "images/hero-woman.jpg" if os.path.exists(os.path.join(BASE, "static", "images", "hero-woman.jpg")) else "images/hero-woman.svg"
+    return dict(C=CONFIG, woman=woman, categories=sorted({p["category"] for p in PRODUCTS}))
+
+@app.route("/")
+def home():
+    featured = [p for p in PRODUCTS if p["id"] in (19, 5, 20, 8, 30, 25, 1, 21)]
+    ids = {"Face & Skin": 5, "Hair Care": 25, "Soaps & Body": 20, "Oils": 19, "Beard & Men": 34, "Wellness": 9}
+    catimgs = {c: next(p["image"] for p in PRODUCTS if p["id"] == i) for c, i in ids.items()}
+    return render_template("index.html", featured=featured, catimgs=catimgs, count=len(PRODUCTS))
+
+@app.route("/products")
+def products():
+    return render_template("products.html", products=PRODUCTS)
+
+@app.route("/product/<slug>")
+def product(slug):
+    p = next((x for x in PRODUCTS if x["slug"] == slug), None) or abort(404)
+    related = [x for x in PRODUCTS if x["category"] == p["category"] and x is not p][:4]
+    return render_template("product.html", p=p, related=related)
+
+@app.route("/about")
+def about(): return render_template("about.html")
+
+@app.route("/delivery")
+def delivery():
+    return render_template("delivery.html", locations=LOCATIONS, key=os.environ.get("MAPTILER_API_KEY", ""))
+
+@app.route("/contact")
+def contact(): return render_template("contact.html")
+
+@app.route("/faq")
+def faq(): return render_template("faq.html")
+
+@app.errorhandler(404)
+def nf(e): return render_template("base.html", content404=True), 404
+
+
+# ---------------- Chat assistant (Groq, with built-in fallback) ----------------
+HITS = {}
+def limited(ip, n=20, per=60):
+    now = time.time()
+    HITS[ip] = [t for t in HITS.get(ip, []) if now - t < per]
+    HITS[ip].append(now)
+    return len(HITS[ip]) > n
+
+def catalogue_text():
+    return "\n".join(f"- {p['name']} | {p['category']} | {'UGX {:,}'.format(p['price']) if p['price'] else 'price on request'}"
+                     f"{' | ' + p['size'] if p['size'] else ''} | {p['description'][:180]} | /product/{p['slug']}" for p in PRODUCTS)
+
+def system_prompt():
+    return ("You are Cathi's Assistant, the friendly helper on the Cathi's Herbals website (organic, handmade bodycare in Uganda). "
+            "Use ONLY the catalogue below as your source of truth for products, prices and sizes. If something is not in it, say you don't have that information and suggest asking on WhatsApp "
+            f"{CONFIG['phone']}. Never invent ingredients, prices, availability, clinical evidence, medical benefits or delivery guarantees. "
+            "Do not diagnose skin conditions or present products as medical treatments; for medical concerns advise seeing a qualified healthcare professional. "
+            "Delivery: customers must confirm availability, fees and timing on WhatsApp. Ordering: add items to the cart and use Checkout on WhatsApp, or tap Order on any product. "
+            "Keep answers short, warm and professional. When recommending a product, include its link path.\n\nCATALOGUE:\n" + catalogue_text())
+
+STOP = {"what","which","have","with","that","this","show","need","want","your","price","cost","much","product","products","please","about","tell","best","good","for","the"}
+MED = ("eczema","psoriasis","infection","rash","disease","diagnos","medical","cure","treat")
+
+def fallback(q):
+    l = q.lower()
+    wa_link = f"https://wa.me/{CONFIG['wa_number']}"
+    if re.fullmatch(r"\W*(hi|hello|hey|good (morning|afternoon|evening))\W*", l):
+        return "Hello! I can help you find products, prices, delivery and how to order. What are you looking for?"
+    if any(w in l for w in ("deliver", "shipping", "ship ")):
+        return f"We serve many towns in Uganda, including Kampala, Entebbe, Jinja, Masaka, Mbarara, Mbale, Gulu and Fort Portal. Availability, fees and timing are confirmed per order, so please message us on WhatsApp: {wa_link}"
+    if any(w in l for w in ("contact", "phone", "call", "whatsapp", "number", "reach")):
+        return f"You can reach us on WhatsApp or phone at {CONFIG['phone']}: {wa_link}"
+    if any(w in l for w in ("how do i order", "how to order", "order", "pay", "payment", "checkout")):
+        return f"Add items to your cart and tap Checkout on WhatsApp, or press the WhatsApp button on any product. We confirm availability, payment and delivery with you there: {wa_link}"
+    words = [w for w in re.findall(r"[a-z]+", l) if len(w) > 3 and w not in STOP]
+    scored = sorted(((sum(w in (p["name"] + " " + p["category"] + " " + p["description"]).lower() for w in words), p) for p in PRODUCTS), key=lambda x: -x[0])
+    top = [p for s, p in scored if s > 0][:3]
+    if top:
+        lines = [f"- {p['name']} ({'UGX {:,}'.format(p['price']) if p['price'] else 'ask for price'}): /product/{p['slug']}" for p in top]
+        extra = "\n\nI can't give medical advice. For skin or health concerns, please see a qualified healthcare professional." if any(m in l for m in MED) else ""
+        return "Here is what I found:\n" + "\n".join(lines) + extra
+    return f"I couldn't find that in our catalogue. You can browse all products on the Products page or ask us on WhatsApp: {wa_link}"
+
+@app.post("/api/chat")
+def chat():
+    if limited(request.remote_addr or "x"):
+        return jsonify(reply="You are sending messages very quickly. Please wait a moment and try again."), 429
+    data = request.get_json(silent=True) or {}
+    msgs = [{"role": m["role"], "content": str(m.get("content", ""))[:600]} for m in (data.get("messages") or [])[-10:]
+            if isinstance(m, dict) and m.get("role") in ("user", "assistant")]
+    if not msgs or msgs[-1]["role"] != "user":
+        return jsonify(error="empty"), 400
+    key = os.environ.get("GROQ_API_KEY")
+    if key:
+        try:
+            from groq import Groq
+            r = Groq(api_key=key).chat.completions.create(
+                model=os.environ.get("GROQ_MODEL", "llama-3.1-8b-instant"),
+                messages=[{"role": "system", "content": system_prompt()}] + msgs, temperature=0.3, max_tokens=400)
+            return jsonify(reply=r.choices[0].message.content)
+        except Exception as e:
+            app.logger.warning("Groq error: %s", e)
+    return jsonify(reply=fallback(msgs[-1]["content"]))
+
+if __name__ == "__main__":
+    app.run(debug=True)

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Products | {{ C.brand }}{% endblock %}{% block body %}
+<div class="page-head"><h1>Our Products</h1><p>{{ products|length }} handmade herbal products</p></div>
+<section><div class="wrap"><div class="cats"><button class="chip on" data-cat="All">All</button>{% for c in categories %}<button class="chip" data-cat="{{ c }}">{{ c }}</button>{% endfor %}</div>
+<div class="tools"><input id="q" type="search" placeholder="Search products..."><select id="sort"><option value="">Sort: Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="az">Name: A to Z</option></select></div>
+<div class="grid" id="pgrid">{% for p in products %}{% include '_card.html' %}{% endfor %}</div><p id="none" class="title" style="display:none">No products match your search.</p></div></section>
+<script>const c=new URLSearchParams(location.search).get('cat');if(c)window.addEventListener('load',()=>document.querySelector('.chip[data-cat="'+c.replace(/"/g,'')+'"]')?.click())</script>
+{% endblock %}

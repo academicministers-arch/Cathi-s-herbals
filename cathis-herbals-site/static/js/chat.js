@@ -1,0 +1,20 @@
+(()=>{const w=document.getElementById('chat');if(!w)return;
+const log=w.querySelector('.clog'),form=w.querySelector('form'),inp=form.querySelector('input'),fab=document.getElementById('chatfab');
+let hist=[];try{hist=JSON.parse(sessionStorage.getItem('chat'))||[]}catch(e){}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=t=>esc(t).replace(/(https?:\/\/[^\s<]+|\/product\/[a-z0-9-]+)/g,u=>u[0]==='/'?`<a href="${u}">View product</a>`:`<a href="${u}" target="_blank" rel="noopener">${u.includes('wa.me')?'Chat on WhatsApp':u}</a>`).replace(/\n/g,'<br>');
+function add(role,t){const d=document.createElement('div');d.className='m '+(role==='user'?'user':'bot');d.innerHTML=role==='user'?esc(t):fmt(t);log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+const save=()=>{try{sessionStorage.setItem('chat',JSON.stringify(hist.slice(-20)))}catch(e){}};
+const greet=()=>add('assistant',"Hello! I'm Cathi's Assistant. I can help you find products, prices, delivery and how to order. What are you looking for?");
+hist.length?hist.forEach(m=>add(m.role,m.content)):greet();
+const open=o=>{w.classList.toggle('open',o);if(o)setTimeout(()=>inp.focus(),100)};
+fab.onclick=()=>open(!w.classList.contains('open'));document.getElementById('cclose').onclick=()=>open(false);
+document.getElementById('cclear').onclick=()=>{hist=[];save();log.innerHTML='';greet()};
+async function send(t){add('user',t);hist.push({role:'user',content:t});save();inp.disabled=true;
+  const ty=document.createElement('div');ty.className='m bot typing';ty.innerHTML='<span></span><span></span><span></span>';log.appendChild(ty);log.scrollTop=log.scrollHeight;
+  let reply;try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist})});const j=await r.json();reply=j.reply||'Sorry, something went wrong. Please try again.'}
+  catch(e){reply='Sorry, I could not connect. Please try again, or message us on WhatsApp: https://wa.me/256751657887'}
+  ty.remove();add('assistant',reply);hist.push({role:'assistant',content:reply});save();inp.disabled=false;inp.focus()}
+form.onsubmit=e=>{e.preventDefault();const t=inp.value.trim();if(!t)return;inp.value='';send(t)};
+w.querySelectorAll('.cchips button').forEach(b=>b.onclick=()=>send(b.textContent));
+})();

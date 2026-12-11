@@ -1,0 +1,342 @@
+[
+ {
+  "id": 1,
+  "slug": "exfoliating-soap-paste---scrub",
+  "name": "Exfoliating Soap Paste & Scrub",
+  "price": 90000,
+  "size": "500g",
+  "category": "Soaps & Body",
+  "description": "Moroccan-style exfoliating soap paste with ginger and walnut. Exfoliant, cleanser, brightener, purifier and moisturiser all in one organic aqueous soap paste with walnut scrub powder.",
+  "image": "images/products/exfoliating-soap-paste-scrub-moroccan-st.jpg"
+ },
+ {
+  "id": 2,
+  "slug": "cathi-s-acne-buster-soap",
+  "name": "Cathi's Acne buster soap",
+  "price": 17000,
+  "size": null,
+  "category": "Soaps & Body",
+  "description": "Inhibits acne,inflammation. Heals,strengthens, tightens and soothes skin. Best for oily troubled and damaged skin. Now with clove, turmeric and qasil extracts. Good for clarifying and as a cleanser bar.",
+  "image": "images/products/cathi-s-acne-buster-soap.jpg"
+ },
+ {
+  "id": 3,
+  "slug": "hair-conditioner-cream",
+  "name": "Hair Conditioner Cream",
+  "price": 38000,
+  "size": null,
+  "category": "Hair Care",
+  "description": "Made with hair-loving herbs and oils.",
+  "image": "images/products/cathi-s-herbals-hair-conditioner-cream.jpg"
+ },
+ {
+  "id": 4,
+  "slug": "organic-aloe-vera-oil",
+  "name": "Organic Aloe Vera Oil",
+  "price": null,
+  "size": null,
+  "category": "Oils",
+  "description": "Our glow and brightening agent. Delivers vitamins and minerals without clogging your pores. Clogged pores lead to blackheads and more issues. The family go-to for wounds and bruises. Ekigaji!!.",
+  "image": "images/products/organic-aloevera-oil.jpg"
+ },
+ {
+  "id": 5,
+  "slug": "glow-facial-serum",
+  "name": "Glow facial serum",
+  "price": 35000,
+  "size": null,
+  "category": "Face & Skin",
+  "description": "Packed with hydrators, flavonoids, nutrients and antioxidants. Has pro collagen properties. Best used at night to rejuvenate skin. Glow up with the season!.",
+  "image": "images/products/glow-facial-serum.jpg"
+ },
+ {
+  "id": 6,
+  "slug": "aloe-vera-gel",
+  "name": "Aloe Vera Gel",
+  "price": 20000,
+  "size": "100g",
+  "category": "Face & Skin",
+  "description": "Time tested healing Aloevera gel gives you toned dewy skin It locks in moisture while cooling, healing and feeding skin. This beautiful , frosty, portable squeeze bottle is handbag worthy.",
+  "image": "images/products/aloevera-gel.jpg"
+ },
+ {
+  "id": 7,
+  "slug": "beard-groomer-bar",
+  "name": "Beard groomer bar",
+  "price": 20000,
+  "size": "100g",
+  "category": "Beard & Men",
+  "description": "Made with organic cold-pressed oils and herbs to safely groom, strengthen and cleanse your beard.",
+  "image": "images/products/beard-groomer-bar.jpg"
+ },
+ {
+  "id": 8,
+  "slug": "clay---herb-facial-mask",
+  "name": "Clay & Herb Facial Mask",
+  "price": 50000,
+  "size": null,
+  "category": "Face & Skin",
+  "description": "Organically grown and sourced clay and ancient herbal mask. Now with hydrating sea weed to feed skin. Deeply cleansing, stimulating for bright glowing, refined unclogged pores, firmness, elasticity, regenerated cells.",
+  "image": "images/products/clay-and-herb-facial-mask-now-with-hydra.jpg"
+ },
+ {
+  "id": 9,
+  "slug": "cathi-s-organic-baobab-fruit-powder",
+  "name": "Cathi's Organic Baobab Fruit Powder",
+  "price": 20000,
+  "size": null,
+  "category": "Wellness",
+  "description": "Multi vitamin, Multi mineral, Electrolyte-laden, wonder fruit, organic, natural, not sprayed, prebiotic, accessible.",
+  "image": "images/products/cathi-s-organic-baobab-fruit-powder.jpg"
+ },
+ {
+  "id": 10,
+  "slug": "chamomile-baby-soap",
+  "name": "Chamomile Baby Soap",
+  "price": 15000,
+  "size": null,
+  "category": "Soaps & Body",
+  "description": "Infused with healing soothing herbs like Chamomile. Made with saponified cold-pressed oils. Carefully crafted to sooth and care for baby's skin.",
+  "image": "images/products/chamomile-baby-soap.jpg"
+ },
+ {
+  "id": 11,
+  "slug": "qasil-powder--mask---scrub",
+  "name": "Qasil Powder, Mask & Scrub",
+  "price": 80000,
+  "size": "100g",
+  "category": "Soaps & Body",
+  "description": "Pure Somali qasil powder for 100gms.",
+  "image": "images/products/qasil-powder-mask-scrub.jpg"
+ },
+ {
+  "id": 12,
+  "slug": "lip-balm-jar",
+  "name": "Lip balm jar",
+  "price": 15000,
+  "size": null,
+  "category": "Soaps & Body",
+  "description": "Self-preserving organic plant ingredients with bees wax. No chemical preservatives, petroleum-free.",
+  "image": "images/products/lip-balm-jar.jpg"
+ },
+ {
+  "id": 13,
+  "slug": "moisturising-body-lotion",
+  "name": "Moisturising body lotion",
+  "price": 20000,
+  "size": "100g",
+  "category": "Soaps & Body",
+  "description": "Nurture your skin safely, effectively & timelessly. cold-pressed oils, herbs and safe preservatives. Contains no petroleum, no parabens. Lightly scented with soft peach.",
+  "image": "images/products/moisturising-body-lotion.jpg"
+ },
+ {
+  "id": 14,
+  "slug": "anti-aging-soap",
+  "name": "Anti aging soap",
+  "price": 20000,
+  "size": null,
+  "category": "Soaps & Body",
+  "description": "Organic anti aging soap. Pennywort, aloevera, green tea, panthenol heal skin tissue naturally. Ylang-ylang cleanses, strengthens and regenerates skin. Hyaluronic acid plumps skin.",
+  "image": "images/products/anti-aging-soap.jpg"
+ },
+ {
+  "id": 15,
+  "slug": "hair-pomade",
+  "name": "Hair Pomade",
+  "price": 30000,
+  "size": null,
+  "category": "Hair Care",
+  "description": "Carefully crafted with organic ingredients to nourish, strengthen, condition, maintain your hair and scalp.",
+  "image": "images/products/cathi-s-herbals-hair-pomade.jpg"
+ },
+ {
+  "id": 16,
+  "slug": "organic-non-fluoride-tooth-powder",
+  "name": "Organic non-fluoride tooth powder",
+  "price": 28000,
+  "size": null,
+  "category": "Wellness",
+  "description": "Dry ingredients to help with gingivitis, pain relief, whitening, oral health, bad breath, infections and disease. Improved with good old frankincense.",
+  "image": "images/products/organic-non-fluoride-tooth-powder.jpg"
+ },
+ {
+  "id": 17,
+  "slug": "organic-peppermint-essential-oil",
+  "name": "Organic Peppermint Essential Oil",
+  "price": 30000,
+  "size": null,
+  "category": "Wellness",
+  "description": "Helps alleviate headache, muscle ache,joint pain and much more.",
+  "image": "images/products/organic-peppermint-essential-oil.jpg"
+ },
+ {
+  "id": 18,
+  "slug": "organic-coconut-oil",
+  "name": "Organic Coconut Oil",
+  "price": 35000,
+  "size": null,
+  "category": "Oils",
+  "description": "Cold-pressed, suitable for food preparation, skin oil, hair oil.",
+  "image": "images/products/organic-coconut-oil.jpg"
+ },
+ {
+  "id": 19,
+  "slug": "healing-youthing-oil-blend",
+  "name": "Healing-youthing oil blend",
+  "price": 45000,
+  "size": null,
+  "category": "Oils",
+  "description": "Hand-crafted with luxurious healing oils like frankincense, myrrh and pennywort to keep skin at its best.",
+  "image": "images/products/healing-youthing-oil-blend.jpg"
+ },
+ {
+  "id": 20,
+  "slug": "kojic-acid-brightening--depigmenting-soap",
+  "name": "Kojic Acid Brightening /Depigmenting Soap",
+  "price": 20000,
+  "size": null,
+  "category": "Soaps & Body",
+  "description": "Fades spots, brightens skin, treats melasma inhibits appearance of scars and post-acne marks.",
+  "image": "images/products/kojic-acid-brightening-depigmenting-soap.jpg"
+ },
+ {
+  "id": 21,
+  "slug": "aloe-vera-oil",
+  "name": "Aloe Vera Oil",
+  "price": 35000,
+  "size": "100ml",
+  "category": "Oils",
+  "description": "Organic cold-infused Aloevera oil carefully formulated to retain all skin-friendly compounds.",
+  "image": "images/products/aloe-vera-oil.jpg"
+ },
+ {
+  "id": 22,
+  "slug": "psoriasis---eczema-aid-combo",
+  "name": "Psoriasis / Eczema-Aid Combo",
+  "price": 90000,
+  "size": null,
+  "category": "Face & Skin",
+  "description": "Healing, soothing, moisturising, safe botanical combo.",
+  "image": "images/products/psoriasis-eczema-aid-combo.jpg"
+ },
+ {
+  "id": 23,
+  "slug": "organic-rose-water-toner",
+  "name": "Organic Rose Water Toner",
+  "price": 20000,
+  "size": "100ml",
+  "category": "Face & Skin",
+  "description": "Extremely sensitive skin? Rose water maintains skin pH, controls excess oil & acne,hydrates, plumps,minimises pores.Soothes skin irritation, prevents infections. Nurtures hair.",
+  "image": "images/products/organic-rose-water-toner.jpg"
+ },
+ {
+  "id": 24,
+  "slug": "pennywort-centella-asiatica",
+  "name": "Pennywort/Centella Asiatica",
+  "price": 35000,
+  "size": "100ml",
+  "category": "Face & Skin",
+  "description": "Manages eczema, Psoriasis, stretch marks, blemishes. Improves dry skin,reduces cellulite, lowers inflammation, speeds skin healing, minimises acne, firms, boosts collagen production, improves skin elasticity.",
+  "image": "images/products/pennywort-centella-asiatica.jpg"
+ },
+ {
+  "id": 25,
+  "slug": "cathi-s-organic-hair-mask-herbs",
+  "name": "Cathi's Organic Hair Mask Herbs",
+  "price": 60000,
+  "size": null,
+  "category": "Hair Care",
+  "description": "Detox, Condition, Nourish, Grow, Feed, Shine Strengthen your hair/glory. Secret ingredients include Qasil/jujube and Bringraj.",
+  "image": "images/products/cathi-s-organic-hair-mask-herbs.jpg"
+ },
+ {
+  "id": 26,
+  "slug": "loose-leaf-tea-blend",
+  "name": "Loose Leaf Tea Blend",
+  "price": 40000,
+  "size": "100g",
+  "category": "Wellness",
+  "description": "Blend of organic loose leaf,roots,blossoms & bark for great flavour and health.",
+  "image": "images/products/loose-leaf-tea-blend-for.jpg"
+ },
+ {
+  "id": 27,
+  "slug": "hand-butter",
+  "name": "Hand Butter",
+  "price": null,
+  "size": null,
+  "category": "Soaps & Body",
+  "description": "Formulated with natural ingredients to heal, repair, moisturise and protect your hands. Packed in a cute convenient bag-worthy bottle.",
+  "image": "images/products/hand-butter.jpg"
+ },
+ {
+  "id": 28,
+  "slug": "castor-oil",
+  "name": "Castor oil",
+  "price": 25000,
+  "size": "100ml",
+  "category": "Oils",
+  "description": "For sensitive, acne-prone , dry skin, hair and scalp. Helps manage psoriasis, dermatitis. Great for compresses and wraps to deal with internal inflammation.",
+  "image": "images/products/castor-oil.jpg"
+ },
+ {
+  "id": 29,
+  "slug": "shampoo-bar",
+  "name": "Shampoo bar",
+  "price": 20000,
+  "size": null,
+  "category": "Hair Care",
+  "description": "Handcrafted with essential oils, food oils, herbs to retain all the moisturising glycerine, quality and nutrients. Made to give your hair premium experience.",
+  "image": "images/products/shampoo-bar.jpg"
+ },
+ {
+  "id": 30,
+  "slug": "alopecia-aid-oil-blend",
+  "name": "Alopecia-aid oil blend",
+  "price": 95000,
+  "size": null,
+  "category": "Hair Care",
+  "description": "Contains hair friendly herbs like saw palmetto, bringraj, chebe, indigo. It has oils like pumpkin, coconut, castor that inhibit the production of DHT a hormone linked to hair loss.",
+  "image": "images/products/alopecia-aid-oil-blend.jpg"
+ },
+ {
+  "id": 31,
+  "slug": "rosemary-hydrosol-toner-and-skin-aid",
+  "name": "Rosemary hydrosol Toner and skin aid",
+  "price": 35000,
+  "size": null,
+  "category": "Face & Skin",
+  "description": "Safely balances natural oils, refreshes, purifies , tones skin, stimulates blood flow giving face a youthful look. Ideal for normal to oily skin care.",
+  "image": "images/products/rosemary-hydrosol-toner-and-skin-aid.jpg"
+ },
+ {
+  "id": 32,
+  "slug": "cathi-s-tea-tree-essential-oil",
+  "name": "Cathi's Tea Tree Essential Oil",
+  "price": 35000,
+  "size": "30ml",
+  "category": "Oils",
+  "description": "Organic Tea tree for topical use. Deals with skin issues like fungal and bacteria infections. Bottled in dark glass for longer shelf life.",
+  "image": "images/products/cathi-s-tea-tree-essential-oil.jpg"
+ },
+ {
+  "id": 33,
+  "slug": "oud-salo-oil-perfume",
+  "name": "Oud Salo oil perfume",
+  "price": 25000,
+  "size": null,
+  "category": "Oils",
+  "description": "Niche oil perfume with real Arabian Oud and other natural notes.",
+  "image": "images/products/oud-salo-oil-perfume.jpg"
+ },
+ {
+  "id": 34,
+  "slug": "beard-balm",
+  "name": "Beard Balm",
+  "price": 35000,
+  "size": "100g",
+  "category": "Beard & Men",
+  "description": "Made with cold-pressed oils, bees wax and essential oils to condition and maintain your beard.",
+  "image": "images/products/beard-balm.jpg"
+ }
+]

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block body %}
+<div class="hero"><div class="wrap"><div><span class="script">Welcome to Cathi's Herbals &mdash;</span>
+<h1>Pure &amp; Natural <em>Glow &amp; Wellness</em></h1><p>Organic, handmade, petroleum-free and paraben-free bodycare made in Uganda. Healing oils, brightening soaps and herbal hair care, crafted with love for your skin.</p>
+<div class="btns"><a class="btn" href="{{ url_for('products') }}">Shop Products</a><a class="btn alt" target="_blank" href="{{ wa('Hello Cathi\'s Herbals, I would like to order.') }}">WhatsApp Order</a></div></div>
+<div class="frame"><img fetchpriority="high" src="{{ url_for('static',filename=woman) }}" alt="African woman enjoying natural skincare with herbal ingredients">
+<div class="float" style="top:130px;left:40px"><div><b>100% Organic</b>Handmade herbal care</div></div>
+<div class="float" style="bottom:36px;right:16px"><img src="{{ url_for('static',filename='images/products/healing-youthing-oil-blend.jpg') }}" alt=""><div>Healing-Youthing Oil<b>UGX 45,000</b></div></div></div></div></div>
+<section><div class="wrap"><div class="title"><span>Browse</span><h2>Product Categories</h2></div><div class="catrow">{% for c,im in catimgs.items() %}<a href="{{ url_for('products') }}?cat={{ c|urlencode }}"><div class="ring"><img src="{{ url_for('static',filename=im) }}" alt="{{ c }}"></div><b>{{ c }}</b></a>{% endfor %}</div></div></section>
+<section class="alt"><div class="wrap"><div class="title"><span>Our favourites</span><h2>Best Seller Products</h2></div><div class="grid">{% for p in featured %}{% include '_card.html' %}{% endfor %}</div>
+<p style="text-align:center;margin-top:36px"><a class="btn alt" href="{{ url_for('products') }}">View all {{ count }} products</a></p></div></section>
+<section><div class="wrap"><div class="title"><span>Why choose us</span><h2>Honest, Handmade Care</h2></div><div class="feat">
+<div><i>1</i><b>Organic ingredients</b><span>Cold-pressed oils, herbs and botanicals.</span></div><div><i>2</i><b>Petroleum &amp; paraben free</b><span>Made without harsh additives.</span></div><div><i>3</i><b>Handmade in small batches</b><span>Crafted with care in Uganda.</span></div><div><i>4</i><b>Order on WhatsApp</b><span>Personal service and delivery enquiries.</span></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="offer"><div><span class="script">Natural care, made for you</span><h2>Ready to glow naturally?</h2><p>Browse the full catalogue or message us on WhatsApp. We will help you choose the right products for your skin and hair.</p><a class="btn" target="_blank" href="{{ C.catalogue }}">Open WhatsApp Catalogue</a></div>
+<div class="pic"><img src="{{ url_for('static',filename=woman) }}" alt="Woman with glowing skin"></div></div></div></section>
+{% endblock %}

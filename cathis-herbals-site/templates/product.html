@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}{{ p.name }} | {{ C.brand }}{% endblock %}{% block body %}
+<section><div class="wrap"><p class="note"><a href="{{ url_for('products') }}">&larr; All products</a></p><div class="detail">
+<div class="big"><img src="{{ url_for('static',filename=p.image) }}" alt="{{ p.name }}"></div>
+<div><span class="cat">{{ p.category }}</span><h1 style="font-size:2.8rem">{{ p.name }}</h1>
+<div class="p">{% if p.price %}UGX {{ '{:,}'.format(p.price) }}{% else %}Ask for price{% endif %}</div>
+<p>{{ p.description }}</p>{% if p.size %}<p><b>Size:</b> {{ p.size }}</p>{% endif %}<p class="avail">&#10003; Available</p>
+<div class="dbtns"><button class="btn add" data-id="{{ p.id }}" data-name="{{ p.name|e }}" data-price="{{ p.price or 0 }}" data-img="{{ url_for('static',filename=p.image) }}">Add to Cart</button> <a id="orderbtn" class="btn wa" target="_blank" rel="noopener" data-base="{{ order_link(p) }}" href="{{ order_link(p) }}"><img src="{{ url_for('static',filename='icons/whatsapp.svg') }}" alt="">Order on WhatsApp</a></div>
+<p class="note" style="margin-top:18px">Cosmetic and herbal products are not medicines. If you have a skin condition or are unsure, consult a qualified healthcare professional.</p></div></div></div></section>
+{% if related %}<section class="band"><div class="wrap"><div class="title"><h2>You may also like</h2></div><div class="grid">{% for p in related %}{% include '_card.html' %}{% endfor %}</div></div></section>{% endif %}
+{% endblock %}
