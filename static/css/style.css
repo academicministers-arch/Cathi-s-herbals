@@ -73,7 +73,7 @@ footer .social a{background:#ffffff14;border-color:#ffffff30;padding:10px}footer
    Breakpoints: 1440+ | 1180 | 1000 | 980 (burger) | 860 | 600 | 380 | landscape-phone
    ===================================================================== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 body.lock{overflow:hidden}
 button,.btn,.chip,select,input,summary{touch-action:manipulation}
 .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
@@ -90,5 +90,5 @@ button,.btn,.chip,select,input,summary{touch-action:manipulation}
 @media(min-width:1440px){.wrap{max-width:1320px}.hero .wrap{min-height:640px}.hero .txt{max-width:640px}}
 @media(min-width:1920px){html{font-size:112.5%}.wrap{max-width:1560px}.hero .wrap{min-height:720px}}
 
-/* ---- Small laptops / large tablets (landscape) ---- */
-@media(max-width:1180px){
+/* ---- Product page details (were unstyled) ---- */
+.lead{color:
