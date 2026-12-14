@@ -202,10 +202,10 @@
   "slug": "anti-aging-soap",
   "name": "Anti-Ageing Soap",
   "price": 20000,
-  "size": null,
+  "size": "100g",
   "category": "Soaps & Body",
   "description": "An organic soap made with pennywort, aloe vera, green tea and panthenol to care for skin naturally, with ylang-ylang to cleanse and hyaluronic acid to plump.",
-  "image": "images/products/anti-aging-soap.jpg",
+  "image": "images/products/anti-aging-soap-box.jpg",
   "benefits": [
    "Pennywort, aloe vera, green tea and panthenol",
    "Ylang-ylang cleanses and strengthens skin",
@@ -349,7 +349,7 @@
   "size": "100ml",
   "category": "Face & Skin",
   "description": "Skin care with pennywort, known for supporting collagen production and skin elasticity while calming inflammation and helping skin recover.",
-  "image": "images/products/pennywort-centella-asiatica.jpg",
+  "image": "images/products/pennywort-skin-healing-oil.jpg",
   "benefits": [
    "Helps with dry skin, blemishes and stretch marks",
    "Boosts collagen and improves elasticity",
@@ -502,6 +502,20 @@
    "Conditions and maintains your beard",
    "Cold-pressed oils and beeswax",
    "Enriched with essential oils"
+  ]
+ },
+ {
+  "id": 35,
+  "slug": "pro-collagen-moisturizer",
+  "name": "Pro-Collagen Moisturizer",
+  "price": null,
+  "size": "100ml",
+  "category": "Face & Skin",
+  "description": "A golden herbal moisturizer from Cathi's Herbals, packed in a 100ml glass dropper bottle for easy, controlled use.",
+  "image": "images/products/pro-collagen-moisturizer.jpg",
+  "benefits": [
+   "Handmade by Cathi's Herbals",
+   "100ml glass dropper bottle for easy application"
   ]
  }
 ]
