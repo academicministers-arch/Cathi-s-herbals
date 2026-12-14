@@ -7,8 +7,13 @@ function add(role,t){const d=document.createElement('div');d.className='m '+(rol
 const save=()=>{try{sessionStorage.setItem('chat',JSON.stringify(hist.slice(-20)))}catch(e){}};
 const greet=()=>add('assistant',"Hello! 👋 Welcome to "+(window.BRAND||'Cathi\'s Herbals')+". How can I help you today?");
 hist.length?hist.forEach(m=>add(m.role,m.content)):greet();
+// keep the full-screen chat above the on-screen keyboard on phones
+function fit(){const vv=window.visualViewport,full=matchMedia('(max-width:600px),(max-height:500px) and (orientation:landscape)').matches;
+  if(!vv||!full||!w.classList.contains('open')){w.style.height='';w.style.top='';w.style.bottom='';return}
+  w.style.height=vv.height+'px';w.style.top=vv.offsetTop+'px';w.style.bottom='auto';log.scrollTop=log.scrollHeight}
+if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}
 const open=o=>{w.classList.toggle('open',o);document.body.classList.toggle('chatopen',o);
-  document.body.classList.toggle('lock',o&&matchMedia('(max-width:600px),(max-height:500px) and (orientation:landscape)').matches);if(o)setTimeout(()=>inp.focus({preventScroll:true}),100)};
+  document.body.classList.toggle('lock',o&&matchMedia('(max-width:600px),(max-height:500px) and (orientation:landscape)').matches);fit();if(o)setTimeout(()=>inp.focus({preventScroll:true}),100)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open'))open(false)});
 fab.onclick=()=>open(!w.classList.contains('open'));document.getElementById('cclose').onclick=()=>open(false);
 document.getElementById('cclear').onclick=()=>{hist=[];save();log.innerHTML='';greet()};
