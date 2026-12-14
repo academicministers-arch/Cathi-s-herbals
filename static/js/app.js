@@ -4,6 +4,7 @@
   b.addEventListener('click',e=>{e.stopPropagation();set(!m.classList.contains('open'))});
   document.addEventListener('click',e=>{if(!m.contains(e.target)&&!b.contains(e.target))set(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+  m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
   matchMedia('(min-width:981px)').addEventListener('change',e=>{if(e.matches)set(false)});
 })();
 // Product filter / search / sort
