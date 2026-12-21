@@ -13,7 +13,7 @@ for _p in PRODUCTS:   # lighter picture for cards/cart/categories (made by tools
 # ---- Edit these details in one place ----
 CONFIG = dict(
     brand="Cathi's Herbals",
-    tagline="Organic · Handmade · Safe",
+    tagline="Organic, time-tested, safe, effective bodycare",
     wa_number="256751657887",
     phone="+256 751 657887",
     catalogue="https://wa.me/c/256751657887",
@@ -116,7 +116,10 @@ def catalogue_text():
                      f"{' | ' + p['size'] if p['size'] else ''} | {p['description'][:180]} | /product/{p['slug']}" for p in PRODUCTS)
 
 def system_prompt():
-    return ("You are Cathi's Assistant, the friendly assistant on the Cathi's Herbals website (organic, handmade bodycare in Uganda). "
+    return ("You are Cathi's Assistant, the friendly assistant on the Cathi's Herbals website (organic, time-tested, safe, effective bodycare in Uganda). "
+            "About the business: a small eco-friendly 'green' enterprise crafting and formulating high quality, skin-safe, hand-made herbal cosmetics and bodycare products for healthy skin, hair and well-being, "
+            "using African herbal knowledge, research and availability; sustainable and cruelty-free. Product line: skincare (lotion, serums, masks, toners, cleansers, body oils); haircare (non-stripping shampoo bars, conditioners, hair masks, oils); "
+            "ingestibles (teas, dry fruit powder); formulation classes; and consultation. For classes and consultations, direct customers to WhatsApp. "
             "Use ONLY the catalogue below as your source of truth for products, prices and sizes. If something is not in it, say you don't have that information and suggest asking on WhatsApp "
             f"{CONFIG['phone']}. Never invent ingredients, prices, availability, clinical evidence, medical benefits or delivery guarantees. "
             "Do not diagnose skin conditions or present products as medical treatments; for medical concerns advise seeing a qualified healthcare professional. "
@@ -133,6 +136,8 @@ def fallback(q):
         return "Hello! I can help you find products, prices, delivery and how to order. What are you looking for?"
     if any(w in l for w in ("deliver", "shipping", "ship ")):
         return f"We serve many towns in Uganda, including Kampala, Entebbe, Jinja, Masaka, Mbarara, Mbale, Gulu and Fort Portal. Availability, fees and timing are confirmed per order, so please message us on WhatsApp: {wa_link}"
+    if "class" in l or "consult" in l or "formulat" in l:
+        return f"We offer formulation classes and consultations. Please message us on WhatsApp to ask about classes or book a consultation: {wa_link}"
     if any(w in l for w in ("contact", "phone", "call", "whatsapp", "number", "reach")):
         return f"You can reach us on WhatsApp or phone at {CONFIG['phone']}: {wa_link}"
     if any(w in l for w in ("how do i order", "how to order", "order", "pay", "payment", "checkout")):
