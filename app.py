@@ -69,12 +69,12 @@ TESTIMONIALS = [
 
 @app.route("/")
 def home():
-    featured = [p for p in PRODUCTS if p["id"] in (19, 5, 20, 8, 30, 25)]
+    featured = [p for p in PRODUCTS if p["id"] in (20, 8, 30, 25, 26, 29)]
     ids = {"Face & Skin": 5, "Hair Care": 25, "Soaps & Body": 20, "Oils": 19, "Beard & Men": 34, "Wellness": 9}
     catimgs = {c: next(p["thumb"] for p in PRODUCTS if p["id"] == i) for c, i in ids.items()}
     catinfo = [(c, im, sum(p["category"] == c for p in PRODUCTS)) for c, im in catimgs.items()]
     return render_template("index.html", featured=featured, catinfo=catinfo, count=len(PRODUCTS), locations=LOCATIONS,
-                           key=os.environ.get("MAPTILER_API_KEY", ""), testimonials=TESTIMONIALS, hero=PRODUCTS[18])
+                           key=os.environ.get("MAPTILER_API_KEY", ""), testimonials=TESTIMONIALS, hero=next(p for p in PRODUCTS if p["id"] == 5))
 
 @app.route("/products")
 def products():
