@@ -13,7 +13,7 @@
 <div class="icols"><div>{{ ic('leaf',40) }}<span>Natural<br>Ingredients</span></div><div>{{ ic('drop',40) }}<span>Deep<br>Hydration</span></div><div>{{ ic('spark',40) }}<span>Healthy<br>Glowing Skin</span></div><div>{{ ic('heart',40) }}<span>Your Beauty<br>Our Priority</span></div></div></div></section>
 
 <section class="prod"><div class="wrap"><div class="stitle"><h2>Our Skincare Products</h2><p>Choose from our wide range of natural, handmade bodycare</p></div>
-<div class="grid f3" style="min-height:600px"></div></div></section>
+<div class="grid f3">{% for p in featured %}{% include '_card.html' %}{% endfor %}</div></div></section>
 
 <section class="why"><div class="wrap"><div class="stitle light"><h2>Why Choose {{ C.brand }}</h2><p>Honest, handmade care you can trust</p></div><div class="feat">
 <div>{{ ic('leaf',38) }}<b>Organic ingredients</b><span>Cold-pressed oils, herbs and botanicals.</span></div><div>{{ ic('shield',38) }}<b>Petroleum &amp; paraben free</b><span>Made without harsh additives.</span></div><div>{{ ic('hand',38) }}<b>Handmade in small batches</b><span>Crafted with care in Uganda.</span></div><div>{{ ic('phone',38) }}<b>Easy WhatsApp ordering</b><span>Personal service and delivery enquiries.</span></div></div></div></section>
