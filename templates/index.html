@@ -8,7 +8,7 @@
 <div class="trust"><span>{{ ic('leaf',30) }}<b>Organic<br>Ingredients</b></span><span>{{ ic('shield',30) }}<b>Petroleum &amp; Paraben<br>Free</b></span><span>{{ ic('hand',30) }}<b>Handmade<br>in Uganda</b></span></div></div>
 <p class="slogan">Glow Naturally&hellip;<br>Live Beautifully</p></div></section>
 
-<section class="about"><div class="wrap abgrid"><img class="abimg" src="{{ url_for('static',filename='images/about-ingredients.jpg') }}" alt="Natural ingredients" loading="lazy">
+<section class="about"><div class="wrap abgrid"><img class="abimg" style="object-fit:contain;box-shadow:none;border-radius:0" src="{{ url_for('static',filename='images/cathis-brand-logo.png') }}" alt="{{ C.brand }} logo" loading="lazy">
 <div><h2>About {{ C.brand }}</h2><p>{{ C.brand }} is a small eco-friendly &ldquo;green&rdquo; enterprise dedicated to crafting and formulating high quality, skin-safe, hand-made herbal cosmetics and bodycare products so as to promote healthy skin, hair and well-being.</p><a class="btn" href="{{ url_for('about') }}">Learn More About Us &rarr;</a></div>
 <div class="icols"><div>{{ ic('leaf',40) }}<span>Natural<br>Ingredients</span></div><div>{{ ic('drop',40) }}<span>Deep<br>Hydration</span></div><div>{{ ic('spark',40) }}<span>Healthy<br>Glowing Skin</span></div><div>{{ ic('heart',40) }}<span>Your Beauty<br>Our Priority</span></div></div></div></section>
 
