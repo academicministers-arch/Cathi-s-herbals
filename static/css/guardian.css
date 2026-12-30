@@ -34,3 +34,7 @@
 .gbadge img{width:82%;aspect-ratio:1;height:auto!important;border-radius:50%;object-fit:cover}.gbadge:before{width:90%}
 #chatfab img{width:44px;height:auto}#chat .clogo img{width:34px;height:auto}
 #gwalk .gsay{padding-bottom:32px}#gwalk .gsay .gmute{top:auto;bottom:4px;right:6px;font-size:1rem}
+#gwalk .gsay .ghear{position:static;display:block;margin-top:6px;font-size:.8rem;border:1px solid #c9973a;border-radius:20px;padding:5px 12px}#gwalk .gsay .ghear[hidden]{display:none}#gwalk .gsay{padding-bottom:10px}
+#chat .chead .gmute,#gwalk .gsay .gmute{width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border-radius:50%;background:#fff;border:1px solid #000;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;opacity:1}
+#gwalk .gsay .ghear{display:flex;align-items:center;gap:6px;background:#fff;color:#000;border-color:#000;font-weight:600}
+#chat .chead .gmute[hidden],#gwalk .gsay .gmute[hidden],#gwalk .gsay .ghear[hidden]{display:none}#gwalk .gsay{padding-bottom:10px}
