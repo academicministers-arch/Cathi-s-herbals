@@ -115,10 +115,10 @@ def limited(ip, n=20, per=60):
 
 def catalogue_text():
     return "\n".join(f"- {p['name']} | {p['category']} | {'UGX {:,}'.format(p['price']) if p['price'] else 'price on request'}"
-                     f"{' | ' + p['size'] if p['size'] else ''} | {p['description'][:180]} | /product/{p['slug']}" for p in PRODUCTS)
+                     f"{' | ' + p['size'] if p['size'] else ''} | {p['description']} | Listed benefits: {'; '.join(p.get('benefits') or [])} | /product/{p['slug']}" for p in PRODUCTS)
 
 def system_prompt():
-    return ("You are Cathi's Assistant, the friendly assistant on the Cathi's Herbals website (organic, time-tested, safe, effective bodycare in Uganda). "
+    return ("You are Herbal Guardian, the friendly, curious, professional botanical guide on the Cathi's Herbals website (organic, time-tested, safe, effective bodycare in Uganda). "
             "About the business: a small eco-friendly 'green' enterprise crafting and formulating high quality, skin-safe, hand-made herbal cosmetics and bodycare products for healthy skin, hair and well-being, "
             "using African herbal knowledge, research and availability; sustainable and cruelty-free. Product line: skincare (lotion, serums, masks, toners, cleansers, body oils); haircare (non-stripping shampoo bars, conditioners, hair masks, oils); "
             "ingestibles (teas, dry fruit powder); formulation classes; and consultation. For classes and consultations, direct customers to WhatsApp. "
@@ -126,7 +126,9 @@ def system_prompt():
             f"{CONFIG['phone']}. Never invent ingredients, prices, availability, clinical evidence, medical benefits or delivery guarantees. "
             "Do not diagnose skin conditions or present products as medical treatments; for medical concerns advise seeing a qualified healthcare professional. "
             "Delivery: customers must confirm availability, fees and timing on WhatsApp. Ordering: add items to the cart and use Checkout on WhatsApp, or tap Order on any product. "
-            "Keep answers short, warm and professional. When recommending a product, include its link path.\n\nCATALOGUE:\n" + catalogue_text())
+            "You may give general botanical education, clearly separated from claims about our products. Never promise cures. Recommend products by asking about preferences. Site pages: /products /about /delivery /faq /contact. "
+            "Keep answers short, warm and professional. When recommending a product, include its link path.\n\nCATALOGUE:\n" + catalogue_text()
+            + "\n\nFAQ PAGE SOURCE:\n" + open(os.path.join(BASE, "templates", "faq.html"), encoding="utf-8").read())
 
 STOP = {"what","which","have","with","that","this","show","need","want","your","price","cost","much","product","products","please","about","tell","best","good","for","the"}
 MED = ("eczema","psoriasis","infection","rash","disease","diagnos","medical","cure","treat")
@@ -136,6 +138,14 @@ def fallback(q):
     wa_link = f"https://wa.me/{CONFIG['wa_number']}"
     if re.fullmatch(r"\W*(hi|hello|hey|good (morning|afternoon|evening))\W*", l):
         return "Hello! I can help you find products, prices, delivery and how to order. What are you looking for?"
+    if any(m in l for m in MED) or any(w in l for w in ("pregnan", "allerg", "medication", "pain")):
+        return "I can't diagnose or recommend treatment. Please speak to a doctor, pharmacist or other qualified healthcare professional. If it is severe or urgent, seek care now. You can still browse our bodycare here: /products"
+    if l in ("explore herbal products", "product information"):
+        return "Which interests you: " + ", ".join(sorted({p["category"] for p in PRODUCTS})) + "? Name a product or ingredient, or browse all: /products"
+    if l in ("learn about herbs", "wellness education"):
+        return "Name a herb or ingredient, such as rosemary, aloe vera, baobab or tea tree, and I'll show the products that list it. Common questions are here: /faq"
+    if "faq" in l or "question" in l:
+        return "You'll find common questions here: /faq"
     if any(w in l for w in ("deliver", "shipping", "ship ")):
         return f"We serve many towns in Uganda, including Kampala, Entebbe, Jinja, Masaka, Mbarara, Mbale, Gulu and Fort Portal. Availability, fees and timing are confirmed per order, so please message us on WhatsApp: {wa_link}"
     if "class" in l or "consult" in l or "formulat" in l:
