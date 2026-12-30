@@ -1,0 +1,23 @@
+#chat{background:#0f2a17cc;backdrop-filter:blur(16px);border:1px solid #c9973a88;height:640px;box-shadow:0 24px 70px #0008,0 0 36px #4cd96433}
+#chat.open{animation:gin .3s ease-out}@keyframes gin{from{opacity:0;transform:translateY(14px) scale(.97)}}
+#chat .chead{background:repeating-linear-gradient(93deg,#0000 0 9px,#0000001f 9px 11px),linear-gradient(#6d4526,#4a2d18)}
+#chat .gstage{height:130px;flex:none;display:flex;justify-content:center;background:radial-gradient(circle,#4cd96455,#0000 65%)}
+#chat .clog{background:#0b2112b3;min-height:0}#chat .m.bot{background:#ffffffee;color:#17301c}#chat .m.user{background:#2e8b3a}
+#chat .cchips,#chat form,#chat .disc{background:#0f2a17;color:#c9dcc3;margin:0}#chat .disc{padding:0 14px 8px}
+#chat .cchips button{background:#ffffff12;color:#fff;border-color:#c9973a88}
+#chat.min{height:auto!important;top:auto!important}#chat.min>:not(.chead){display:none}
+#chatfab svg{width:44px;height:44px}#chatfab{box-shadow:0 0 22px #4cd96488}
+@media (max-width:600px),(max-height:500px) and (orientation:landscape){#chat{height:auto}#chat .gstage{height:104px}#chat .gstage>*{height:104px!important;width:104px!important}#chat.min{bottom:calc(80px + env(safe-area-inset-bottom,0px));left:10px;right:10px;width:auto;border-radius:18px}}
+@media (max-height:640px){#chat .gstage{display:none}}
+@media (prefers-reduced-motion:reduce){#chat.open{animation:none}}
+#chat .cchips{flex-wrap:nowrap;overflow-x:auto;flex:none;padding-bottom:4px}#chat .cchips button{flex:none}#chat .gstage{height:118px;overflow:hidden}
+#gwalk{position:fixed;right:0;left:0;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:30;pointer-events:none;height:0;transition:opacity .3s}
+#gwalk[hidden]{display:none}#gwalk .gbody{position:absolute;bottom:0;left:calc(100% - 138px);width:130px;height:160px;pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;transition:left 1.4s ease-in-out,width .3s,height .3s;filter:drop-shadow(0 8px 10px #0006)}
+#gwalk .gbody>*{width:100%;height:100%;display:block}#gwalk.left .gbody{left:8px}#gwalk.tuck .gbody{width:70px;height:86px}#gwalk.tuck.left .gbody{left:4px}#gwalk.tuck:not(.left) .gbody{left:calc(100% - 74px)}
+#gwalk .gsay{position:absolute;bottom:166px;right:12px;width:220px;pointer-events:auto;background:#0f2a17e8;backdrop-filter:blur(10px);color:#fff;border:1px solid #c9973a;border-radius:16px;padding:10px 28px 10px 14px;font-size:.8rem;transition:opacity .25s}
+#gwalk.left .gsay{left:12px;right:auto}#gwalk.tuck .gsay{bottom:92px}#gwalk .gsay[hidden]{display:none}#gwalk .gsay.fade{opacity:0;pointer-events:none}#gwalk .gsay button{position:absolute;top:0;right:4px;background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer}
+#gwalk.away{opacity:0;visibility:hidden}body.lock #gwalk{display:none}
+@media (max-width:600px){#gwalk .gbody{width:76px;height:94px;left:calc(100% - 82px)}#gwalk.tuck .gbody{width:52px;height:64px}#gwalk.tuck:not(.left) .gbody{left:calc(100% - 56px)}#gwalk .gsay{bottom:100px;width:190px;font-size:.74rem}}
+@media (prefers-reduced-motion:reduce){#gwalk .gbody{transition:none}}
+#chatfab,#chatfab:hover{background:#fff}#chatfab img{width:44px;height:auto}
+#chat .clogo{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}#chat .clogo img{width:34px;height:auto}
