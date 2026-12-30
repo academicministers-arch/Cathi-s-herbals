@@ -32,4 +32,4 @@
 @media (max-width:600px){#gwalk .gbody{height:76px}#gwalk.tuck .gbody{height:52px}#chat .gstage .gbadge{width:100px;height:100px}}
 @media (prefers-reduced-motion:reduce){.gbadge:before,.gbadge i,#gwalk.cheer .gbadge img{animation:none}}
 .gbadge img{width:82%;aspect-ratio:1;height:auto!important;border-radius:50%;object-fit:cover}.gbadge:before{width:90%}
-#chatfab{padding:0;overflow:hidden}#chatfab img,#chat .clogo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+#chatfab img{width:44px;height:auto}#chat .clogo img{width:34px;height:auto}
