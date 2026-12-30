@@ -22,7 +22,7 @@ async function send(t){add('user',t);hist.push({role:'user',content:t});save();i
   const ty=document.createElement('div');ty.className='m bot typing';ty.innerHTML='<span></span><span></span><span></span>';log.appendChild(ty);log.scrollTop=log.scrollHeight;
   let reply;try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist})});const j=await r.json();reply=j.reply||'Sorry, something went wrong. Please try again.'}
   catch(e){reply='Sorry, I could not connect. Please try again, or message us on WhatsApp: https://wa.me/256751657887'}
-  ty.remove();dispatchEvent(new CustomEvent('guardian',{detail:'reply'}));add('assistant',reply);hist.push({role:'assistant',content:reply});save();inp.disabled=false;inp.focus()}
+  ty.remove();dispatchEvent(new CustomEvent('guardian',{detail:'reply'}));add('assistant',reply);hist.push({role:'assistant',content:reply});dispatchEvent(new CustomEvent('guardiansay',{detail:reply}));save();inp.disabled=false;inp.focus()}
 form.onsubmit=e=>{e.preventDefault();const t=inp.value.trim();if(!t)return;inp.value='';send(t)};
 w.querySelectorAll('.cchips button').forEach(b=>b.onclick=()=>send(b.textContent));
 })();
