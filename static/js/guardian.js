@@ -9,17 +9,17 @@ const P=location.pathname,hello=P==='/'?"Hello! I'm your Herbal Guardian. Welcom
 const tts=window.speechSynthesis;let muted=false,pending=hello;try{muted=localStorage.getItem('gmute2')==='1'}catch(e){}
 function voice(t){if(!tts||muted)return;if(tts.speaking||tts.pending)tts.cancel();tts.resume();const u=new SpeechSynthesisUtterance(t.replace(/https?:\/\/\S+/g,'').replace(/\/product\/\S+|\/(products|about|delivery|faq|contact)\b/g,'').replace(/UGX/g,'Uganda shillings').replace(/\p{Extended_Pictographic}/gu,''));
  const v=tts.getVoices().filter(x=>x.lang.startsWith('en'));u.voice=v.find(x=>/female|zira|samantha|susan|hazel|libby|sonia/i.test(x.name))||v[0]||null;u.lang=u.voice?u.voice.lang:'en-GB';
- u.onstart=()=>{store('gspoken','1');unhook()};u.onerror=e=>{if(!['canceled','interrupted','not-allowed'].includes(e.error))speak("I couldn't play my voice on this browser. Try Chrome or Safari, and check your media volume.")};tts.speak(u)}
+ u.onstart=()=>{unhook()};u.onerror=e=>{if(!['canceled','interrupted','not-allowed'].includes(e.error))speak("I couldn't play my voice on this browser. Try Chrome or Safari, and check your media volume.")};tts.speak(u)}
 const icon=off=>'<svg viewBox="0 0 24 24" width="17" height="17" fill="#000" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" d="'+(off?'M16 9l6 6M22 9l-6 6':'M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11')+'"/></svg>';
 const mutes=document.querySelectorAll('.gmute'),paint=()=>mutes.forEach(b=>{b.innerHTML=icon(muted);b.setAttribute('aria-label',muted?'Turn voice on':'Turn voice off');b.hidden=!tts});
 mutes.forEach(b=>b.onclick=()=>{muted=!muted;pending='';try{localStorage.setItem('gmute2',muted?'1':'0')}catch(e){}if(muted&&tts)tts.cancel();paint()});paint();
 const gestures=['click','touchend','keydown'],unhook=()=>gestures.forEach(n=>removeEventListener(n,first));
-function first(e){if(!pending||store('gspoken')||walk.hidden||e.target.closest('a,.gmute,.gsay button'))return;
+function first(e){if(!pending||walk.hidden||e.target.closest('a,.gmute,.gsay button'))return;
  voice(e.target.closest('#chatfab,.gbody')?"Hello! I'm your Herbal Guardian. How can I help you explore nature today?":pending)}
 gestures.forEach(n=>addEventListener(n,first));
 addEventListener('guardiansay',e=>voice(e.detail));
 document.getElementById('cclose').addEventListener('click',()=>tts&&tts.cancel());
-if(store('ghide'))walk.hidden=true;setTimeout(()=>{speak(hello);if(!walk.hidden&&!store('gspoken'))voice(hello);if(P.startsWith('/product/'))cheer=1},900);
+if(store('ghide'))walk.hidden=true;setTimeout(()=>{speak(hello);if(!walk.hidden)voice(hello);if(P.startsWith('/product/'))cheer=1},900);
 say.querySelector('button:not(.gmute)').onclick=()=>{walk.hidden=true;store('ghide','1');if(tts)tts.cancel()};
 body.onclick=()=>fab.click();fab.addEventListener('click',()=>{walk.hidden=false;store('ghide','')});
 // stand where the fewest buttons, links, text and pictures are covered
