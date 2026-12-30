@@ -21,3 +21,13 @@
 @media (prefers-reduced-motion:reduce){#gwalk .gbody{transition:none}}
 #chatfab,#chatfab:hover{background:#fff}#chatfab img{width:44px;height:auto}
 #chat .clogo{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}#chat .clogo img{width:34px;height:auto}
+.gbadge{position:relative;display:flex!important;align-items:center;justify-content:center}
+.gbadge:before{content:"";position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid #c9973a;box-shadow:0 0 18px #f0c24bcc;animation:gglow 3s ease-in-out infinite}
+.gbadge img{position:relative;width:64%;height:auto}
+.gbadge i{position:absolute;width:13%;aspect-ratio:1;border-radius:0 100%;background:linear-gradient(135deg,#8fce5a,#1f7a45);animation:gdrift 5s ease-in-out infinite}
+.gbadge i:nth-of-type(1){top:12%;left:4%}.gbadge i:nth-of-type(2){top:6%;right:8%;animation-delay:-1.2s}.gbadge i:nth-of-type(3){bottom:10%;left:8%;animation-delay:-2.5s}.gbadge i:nth-of-type(4){bottom:14%;right:2%;animation-delay:-3.7s}
+@keyframes gglow{50%{box-shadow:0 0 32px #f0c24b;transform:scale(1.04)}}@keyframes gdrift{50%{transform:translate(5px,-9px) rotate(60deg)}}
+#chat .gstage .gbadge{width:118px;height:118px}#gwalk.cheer .gbadge img{animation:gglow 1s}#chat.think .gbadge i{animation-duration:1.2s}
+#gwalk .gbody{height:130px}#gwalk.tuck .gbody{height:70px}
+@media (max-width:600px){#gwalk .gbody{height:76px}#gwalk.tuck .gbody{height:52px}#chat .gstage .gbadge{width:100px;height:100px}}
+@media (prefers-reduced-motion:reduce){.gbadge:before,.gbadge i,#gwalk.cheer .gbadge img{animation:none}}
