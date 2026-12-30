@@ -33,3 +33,4 @@
 @media (prefers-reduced-motion:reduce){.gbadge:before,.gbadge i,#gwalk.cheer .gbadge img{animation:none}}
 .gbadge img{width:82%;aspect-ratio:1;height:auto!important;border-radius:50%;object-fit:cover}.gbadge:before{width:90%}
 #chatfab img{width:44px;height:auto}#chat .clogo img{width:34px;height:auto}
+#gwalk .gsay{padding-bottom:32px}#gwalk .gsay .gmute{top:auto;bottom:4px;right:6px;font-size:1rem}
